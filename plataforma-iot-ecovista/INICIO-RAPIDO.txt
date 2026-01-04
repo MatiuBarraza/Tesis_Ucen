@@ -1,0 +1,41 @@
+================================================================================
+  ECOVISTA - INICIO RAPIDO
+================================================================================
+
+OPCION 1: AUTOMATICO (RECOMENDADO)
+----------------------------------
+1. Doble clic en: reiniciar-todo.bat
+2. Espera a que se abran 2 ventanas (servidor y cliente)
+3. El navegador se abrira automaticamente
+4. Inicia sesion con: admin / admin123
+
+OPCION 2: MANUAL
+----------------
+Terminal 1 - Servidor:
+  cd server
+  node init-db.js
+  npm start
+
+Terminal 2 - Cliente:
+  cd client
+  npm start
+
+CREDENCIALES
+------------
+Usuario: admin
+Contraseña: admin123
+
+URLs
+----
+Cliente:  http://localhost:3000
+Servidor: http://localhost:5000
+
+REQUISITOS
+----------
+- Node.js instalado
+- PostgreSQL corriendo
+
+Para mas detalles, ver README.md
+
+================================================================================
+
