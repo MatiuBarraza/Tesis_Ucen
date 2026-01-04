@@ -14,10 +14,11 @@ function Login({ onLogin }) {
     e.preventDefault();
     setError('');
     
-    // Validación: si no es admin, debe tener formato de email
+    // Validación: permitir admin, usuario, o correos válidos
     const isAdmin = email.toLowerCase().trim() === 'admin';
-    if (!isAdmin && !email.includes('@')) {
-      setError('Por favor ingresa un correo electrónico válido');
+    const isUsuario = email.toLowerCase().trim() === 'usuario';
+    if (!isAdmin && !isUsuario && !email.includes('@')) {
+      setError('Por favor ingresa un correo electrónico válido, "admin" o "usuario"');
       return;
     }
     
@@ -70,13 +71,13 @@ function Login({ onLogin }) {
         
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
-            <label htmlFor="email">Correo electronico</label>
+            <label htmlFor="email">Usuario o Correo electronico</label>
             <input
               type="text"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Tu.correo@ejemplo.com o admin"
+              placeholder="admin, usuario o tu.correo@ejemplo.com"
               required
               autoComplete="email"
             />

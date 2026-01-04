@@ -355,6 +355,158 @@ app.get('/api/dashboard', authenticateToken, async (req, res) => {
   }
 });
 
+// Reports endpoint
+app.get('/api/reports', authenticateToken, async (req, res) => {
+  console.log('📊 Petición de informes recibida:', { 
+    startDate: req.query.startDate, 
+    endDate: req.query.endDate,
+    period: req.query.period,
+    user: req.user?.username 
+  });
+  
+  try {
+    const startDate = req.query.startDate ? new Date(req.query.startDate) : new Date();
+    const endDate = req.query.endDate ? new Date(req.query.endDate) : new Date();
+    const period = req.query.period || 'monthly'; // monthly, weekly, daily
+    
+    // Set time to start/end of day
+    startDate.setHours(0, 0, 0, 0);
+    endDate.setHours(23, 59, 59, 999);
+    
+    // Get electricity and water sensors
+    const sensorsResult = await query(
+      `SELECT id, type FROM sensors WHERE type IN ('electricity', 'water')`
+    );
+    
+    const electricitySensor = sensorsResult.rows.find(s => s.type === 'electricity');
+    const waterSensor = sensorsResult.rows.find(s => s.type === 'water');
+    
+    if (!electricitySensor || !waterSensor) {
+      return res.status(404).json({ 
+        error: 'Sensores no encontrados' 
+      });
+    }
+
+    // Calculate number of weeks in the date range
+    const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+    const numWeeks = Math.ceil(daysDiff / 7);
+    const weeksToShow = Math.min(numWeeks, 4); // Show max 4 weeks
+    
+    // Get weekly consumption data for electricity
+    const electricityWeeklyData = [];
+    const waterWeeklyData = [];
+    let totalElectricity = 0;
+    let totalWater = 0;
+    
+    for (let week = 0; week < weeksToShow; week++) {
+      const weekStart = new Date(startDate);
+      weekStart.setDate(weekStart.getDate() + (week * 7));
+      weekStart.setHours(0, 0, 0, 0);
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekEnd.getDate() + 7);
+      if (weekEnd > endDate) weekEnd = new Date(endDate);
+      
+      // Get electricity consumption for this week
+      const weekElec = await query(
+        `SELECT SUM(value) as total, AVG(value) as avg_value, COUNT(*) as count 
+         FROM sensor_readings 
+         WHERE sensor_id = $1 
+         AND timestamp >= $2 
+         AND timestamp < $3`,
+        [electricitySensor.id, weekStart, weekEnd]
+      );
+      
+      // Get water consumption for this week
+      const weekWat = await query(
+        `SELECT SUM(value) as total, AVG(value) as avg_value, COUNT(*) as count 
+         FROM sensor_readings 
+         WHERE sensor_id = $1 
+         AND timestamp >= $2 
+         AND timestamp < $3`,
+        [waterSensor.id, weekStart, weekEnd]
+      );
+      
+      const elecValue = weekElec.rows[0]?.total ? parseFloat(weekElec.rows[0].total) : 0;
+      const watValue = weekWat.rows[0]?.total ? parseFloat(weekWat.rows[0].total) : 0;
+      
+      electricityWeeklyData.push(Math.round(elecValue));
+      waterWeeklyData.push(Math.round(watValue));
+      totalElectricity += elecValue;
+      totalWater += watValue;
+    }
+    
+    // Get detailed daily readings
+    const detailedReadings = [];
+    const currentDate = new Date(startDate);
+    
+    while (currentDate <= endDate) {
+      const dayStart = new Date(currentDate);
+      dayStart.setHours(0, 0, 0, 0);
+      const dayEnd = new Date(currentDate);
+      dayEnd.setHours(23, 59, 59, 999);
+      
+      // Get hourly readings for this day
+      for (let hour = 0; hour < 24; hour++) {
+        const hourStart = new Date(dayStart);
+        hourStart.setHours(hour, 0, 0, 0);
+        const hourEnd = new Date(dayStart);
+        hourEnd.setHours(hour + 1, 0, 0, 0);
+        
+        const elecReading = await query(
+          `SELECT value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3
+           ORDER BY timestamp DESC LIMIT 1`,
+          [electricitySensor.id, hourStart, hourEnd]
+        );
+        
+        const watReading = await query(
+          `SELECT value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3
+           ORDER BY timestamp DESC LIMIT 1`,
+          [waterSensor.id, hourStart, hourEnd]
+        );
+        
+        if (elecReading.rows.length > 0 || watReading.rows.length > 0) {
+          const date = currentDate.toISOString().split('T')[0];
+          const time = hourStart.toLocaleTimeString('es-ES', { 
+            hour: '2-digit', 
+            minute: '2-digit',
+            hour12: true 
+          });
+          
+          detailedReadings.push({
+            date: date,
+            time: time,
+            electricity: parseFloat(elecReading.rows[0]?.value || 0).toFixed(2),
+            water: parseFloat(watReading.rows[0]?.value || 0).toFixed(2)
+          });
+        }
+      }
+      
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+    
+    res.json({
+      electricityWeekly: electricityWeeklyData,
+      waterWeekly: waterWeeklyData,
+      totalElectricity: Math.round(totalElectricity),
+      totalWater: Math.round(totalWater),
+      detailedReadings: detailedReadings.slice(0, 100) // Limit to 100 readings
+    });
+  } catch (error) {
+    console.error('Error al obtener informes:', error);
+    console.error('Stack:', error.stack);
+    res.status(500).json({
+      error: 'Error al obtener informes',
+      message: error.message
+    });
+  }
+});
+
 // Get sensor readings history
 app.get('/api/sensors/:id/readings', authenticateToken, async (req, res) => {
   try {
@@ -517,6 +669,7 @@ const startServer = async () => {
       console.log(`   POST http://localhost:${PORT}/api/auth/login`);
       console.log(`   GET  http://localhost:${PORT}/api/data (requiere auth)`);
       console.log(`   GET  http://localhost:${PORT}/api/dashboard (requiere auth)`);
+      console.log(`   GET  http://localhost:${PORT}/api/reports (requiere auth)`);
       console.log(`   GET  http://localhost:${PORT}/api/dashboard/test (sin auth - prueba)`);
       console.log(`${'='.repeat(60)}\n`);
     });

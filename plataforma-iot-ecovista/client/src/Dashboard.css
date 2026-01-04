@@ -79,6 +79,11 @@
   gap: 1rem;
   border-bottom: 1px solid #e8ecef;
   position: relative;
+  justify-content: center;
+}
+
+.dashboard-container:not(.sidebar-collapsed) .sidebar-user {
+  justify-content: flex-start;
 }
 
 .user-avatar {
@@ -163,35 +168,6 @@
   transform: translateX(2px);
 }
 
-.logout-button-collapsed {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: #f8f9fa;
-  border: 1px solid #e8ecef;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #6c757d;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 0;
-}
-
-.logout-button-collapsed:hover {
-  background: #e9ecef;
-  border-color: #dee2e6;
-  color: #495057;
-  transform: translateX(-50%) scale(1.05);
-}
-
-.logout-button-collapsed:active {
-  transform: translateX(-50%) scale(0.95);
-}
 
 .sidebar-nav {
   flex: 1;
@@ -243,9 +219,28 @@
 }
 
 .sidebar-footer {
-  padding: 1rem 1.5rem;
+  padding: 1rem 0;
   border-top: 1px solid #e8ecef;
   margin-top: auto;
+}
+
+.logout-nav-item {
+  color: #dc3545 !important;
+  border-left: none !important;
+}
+
+.logout-nav-item:hover {
+  background: #fff5f5 !important;
+  color: #c82333 !important;
+}
+
+.logout-nav-item svg {
+  color: inherit;
+}
+
+.logout-nav-item.collapsed {
+  justify-content: center;
+  padding: 0.875rem;
 }
 
 /* Main Content */
@@ -645,6 +640,449 @@
 
   .bar-chart {
     height: 200px;
+  }
+}
+
+/* Reports Section */
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+}
+
+.reports-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+.header-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.electricity-icon {
+  background: rgba(46, 204, 113, 0.3);
+}
+
+.water-icon {
+  background: rgba(52, 152, 219, 0.3);
+}
+
+/* Filters Section */
+.filters-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+}
+
+.filters-label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  display: block;
+  font-size: 1rem;
+}
+
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.date-range-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #495057;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.date-input:hover {
+  border-color: #1976d2;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.date-separator {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.period-select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #495057;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.period-select:hover {
+  border-color: #1976d2;
+}
+
+.period-select:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #495057;
+  transition: all 0.2s;
+}
+
+.filter-button:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.filter-button.apply-filters {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.filter-button.apply-filters:hover {
+  background: #1565c0;
+  border-color: #1565c0;
+}
+
+/* Reports Cards */
+.reports-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.report-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.report-card.electricity-report {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.report-card.water-report {
+  background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+}
+
+.report-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 1.5rem 0;
+}
+
+.report-chart {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.report-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 1rem;
+  height: 200px;
+  padding: 1rem 0 1rem 3rem;
+  border-bottom: 2px solid rgba(44, 62, 80, 0.2);
+  border-left: 2px solid rgba(44, 62, 80, 0.2);
+  position: relative;
+}
+
+.chart-y-axis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 0.5rem;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.report-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 0.5rem;
+}
+
+.report-bar-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: auto;
+  font-weight: 500;
+}
+
+.report-bar {
+  width: 100%;
+  min-height: 4px;
+  background: linear-gradient(to top, #3498db, #5dade2);
+  border-radius: 4px 4px 0 0;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.report-bar.water-bar {
+  background: linear-gradient(to top, #3498db, #5dade2);
+}
+
+.report-bar:hover {
+  opacity: 0.8;
+}
+
+.report-total {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(44, 62, 80, 0.1);
+}
+
+.report-total-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.report-total-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.export-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.export-button:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+/* Responsive Reports */
+@media (max-width: 768px) {
+  .reports-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .reports-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .export-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .export-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Resident Dashboard Styles */
+.resident-dashboard-header {
+  margin-bottom: 2rem;
+}
+
+.resident-dashboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 0.5rem 0;
+}
+
+.resident-dashboard-header p {
+  font-size: 1rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.resident-avatar {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+}
+
+.consumption-card.resident-card {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.consumption-card.resident-card.water {
+  background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+}
+
+.consumption-card.resident-card .card-value {
+  color: #1b5e20;
+  font-size: 2rem;
+}
+
+.consumption-card.resident-card.water .card-value {
+  color: #01579b;
+}
+
+/* Saving Tips Section */
+.saving-tips-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-top: 2rem;
+}
+
+.saving-tips-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 1.5rem 0;
+}
+
+.saving-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.saving-tip-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #e9ecef;
+}
+
+.saving-tip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tip-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tip-icon-yellow {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+}
+
+.tip-icon-blue {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.tip-icon-red {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+}
+
+.saving-tip-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 0.5rem 0;
+}
+
+.saving-tip-card p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive for resident dashboard */
+@media (max-width: 768px) {
+  .saving-tips-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .resident-dashboard-header h1 {
+    font-size: 1.5rem;
   }
 }
 
