@@ -1,15 +1,35 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+const path = require('path');
+
+// Forzar recarga del .env
+delete require.cache[require.resolve('dotenv')];
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+// Leer configuración directamente de variables de entorno
+const dbHost = process.env.DB_HOST || 'localhost';
+const dbPort = parseInt(process.env.DB_PORT) || 5432;
+const dbName = process.env.DB_NAME || 'ecovista';
+const dbUser = process.env.DB_USER || 'postgres';
+const dbPassword = process.env.DB_PASSWORD || 'postgres';
+
+// Log de configuración (sin mostrar la contraseña completa)
+console.log('🔧 Configuración de base de datos:', {
+  host: dbHost,
+  port: dbPort,
+  database: dbName,
+  user: dbUser,
+  password: dbPassword ? `${dbPassword.substring(0, 3)}***` : 'NO CONFIGURADA'
+});
 
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'ecovista',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
+  host: dbHost,
+  port: dbPort,
+  database: dbName,
+  user: dbUser,
+  password: dbPassword,
   max: 20,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000, // Aumentado a 5 segundos
+  connectionTimeoutMillis: 5000,
 });
 
 // Test connection

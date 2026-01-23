@@ -13,30 +13,29 @@ function Login({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    
-    // Validación: permitir admin, usuario, o correos válidos
-    const isAdmin = email.toLowerCase().trim() === 'admin';
-    const isUsuario = email.toLowerCase().trim() === 'usuario';
-    if (!isAdmin && !isUsuario && !email.includes('@')) {
-      setError('Por favor ingresa un correo electrónico válido, "admin" o "usuario"');
+
+    // Validación básica: el campo no debe estar vacío
+    if (!email.trim() || !password.trim()) {
+      setError('Por favor completa todos los campos');
       return;
     }
-    
+
     setLoading(true);
 
     try {
-      // Usar email como username para compatibilidad con el backend
+      // Enviar username o email al backend (el backend buscará en ambos campos)
       const response = await axios.post(`${API_URL}/api/auth/login`, {
-        username: email,
+        username: email.trim(),
         password
       });
 
       if (response.data.success) {
-        // Guardar token en localStorage
-        localStorage.setItem('token', response.data.token);
+        // Guardar token en localStorage (el servidor devuelve accessToken)
+        const token = response.data.accessToken || response.data.token;
+        localStorage.setItem('token', token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
         // Llamar callback de login
-        onLogin(response.data.user, response.data.token);
+        onLogin(response.data.user, token);
       }
     } catch (err) {
       setError(err.response?.data?.error || 'Error al iniciar sesión');
@@ -48,7 +47,13 @@ function Login({ onLogin }) {
 
   return (
     <div className="login-container">
+      {/* Logo de la empresa dentro del fondo gris */}
+      <div className="login-company-logo">
+        <img src="/logo-ecovista1.png" alt="EcoVista" />
+      </div>
+
       <div className="login-top-border"></div>
+
       <div className="login-box">
         <div className="login-header">
           <div className="login-logo">
@@ -65,10 +70,10 @@ function Login({ onLogin }) {
               </svg>
             </div>
           </div>
-          <h1>Bienvenido</h1>
+          <h1>EcoVista</h1>
           <p>Iniciar sesión para acceder al panel de control</p>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
             <label htmlFor="email">Usuario o Correo electronico</label>
@@ -77,7 +82,7 @@ function Login({ onLogin }) {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin, usuario o tu.correo@ejemplo.com"
+              placeholder="Usuario o correo electrónico"
               required
               autoComplete="email"
             />
@@ -100,22 +105,15 @@ function Login({ onLogin }) {
 
           <button 
             type="submit" 
-            className="login-button"
+            className={`login-button ${loading ? 'loading' : ''}`}
             disabled={loading}
           >
             {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
           </button>
         </form>
-
-        <div className="login-footer">
-          <a href="#" className="forgot-password-link" onClick={(e) => { e.preventDefault(); }}>
-            ¿Olvidaste tu contraseña?
-          </a>
-        </div>
       </div>
     </div>
   );
 }
 
 export default Login;
-

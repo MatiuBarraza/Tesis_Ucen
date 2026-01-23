@@ -1,4 +1,5 @@
 const { query, initDatabase, seedDatabase } = require('./database');
+const { runMigrations } = require('./migrations/run-migrations');
 const bcrypt = require('bcryptjs');
 
 async function initializeDatabase() {
@@ -37,6 +38,33 @@ async function initializeDatabase() {
     console.log('✅ Usuarios creados:');
     console.log('   - admin / admin123');
     console.log('   - usuario / usuario123');
+    
+    // Ejecutar migraciones para crear roles y asignar permisos
+    console.log('🔄 Ejecutando migraciones para roles y permisos...');
+    try {
+      await runMigrations();
+      console.log('✅ Migraciones ejecutadas');
+    } catch (error) {
+      console.warn('⚠️  Advertencia al ejecutar migraciones:', error.message);
+      // Continuar aunque falle, las migraciones se ejecutarán al iniciar el servidor
+    }
+    
+    // Asegurar que el usuario admin tenga el rol admin
+    console.log('🔄 Asegurando rol admin para usuario admin...');
+    try {
+      const adminUser = await query('SELECT id FROM users WHERE username = $1', ['admin']);
+      const adminRole = await query('SELECT id FROM roles WHERE name = $1', ['admin']);
+      
+      if (adminUser.rows.length > 0 && adminRole.rows.length > 0) {
+        await query(
+          'INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2) ON CONFLICT (user_id, role_id) DO NOTHING',
+          [adminUser.rows[0].id, adminRole.rows[0].id]
+        );
+        console.log('✅ Rol admin asignado al usuario admin');
+      }
+    } catch (error) {
+      console.warn('⚠️  Advertencia al asignar rol admin:', error.message);
+    }
     
     // Force create sensors (delete and recreate)
     console.log('🔄 Creando sensores...');

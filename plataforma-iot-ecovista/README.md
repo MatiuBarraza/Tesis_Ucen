@@ -130,8 +130,7 @@ plataforma-iot-ecovista/
 cd server
 npm start          # Inicia el servidor
 npm run dev        # Modo desarrollo (con auto-reload)
-node init-db.js    # Reinicializa la base de datos
-node check-db.js   # Verifica estado de la base de datos
+npm run init-db    # Reinicializa la base de datos
 ```
 
 ### NPM (Client)
@@ -228,10 +227,10 @@ Esto eliminará y recreará:
 
 1. **Reinicia el servidor** después de inicializar la base de datos
 2. **Verifica que el servidor esté corriendo** en http://localhost:5000
-3. **Verifica la base de datos:**
+3. **Reinicializa la base de datos:**
    ```bash
    cd server
-   node check-db.js
+   npm run init-db
    ```
 
 ### PostgreSQL no se conecta
@@ -282,7 +281,7 @@ Si tienes problemas:
 1. Verifica que PostgreSQL esté corriendo
 2. Verifica que Node.js esté instalado correctamente
 3. Revisa los logs en las ventanas del servidor y cliente
-4. Ejecuta `node server/check-db.js` para verificar la base de datos
+4. Reinicializa la base de datos con `npm run init-db` en la carpeta `server`
 
 ## 📄 Licencia
 

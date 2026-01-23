@@ -14,6 +14,10 @@ server/package-lock.json
 .env.production.local
 server/.env
 
+# Config files with secrets
+thingspeak_config.json
+**/thingspeak_config.json
+
 # Build outputs
 client/build/
 server/dist/

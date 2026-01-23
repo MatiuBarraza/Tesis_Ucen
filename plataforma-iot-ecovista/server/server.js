@@ -1,134 +1,231 @@
+/**
+ * Servidor principal EcoVista - Versión Integrada
+ * Integra todos los nuevos módulos de seguridad, autenticación y estructura
+ */
 const express = require('express');
-const cors = require('cors');
 const bodyParser = require('body-parser');
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
-const { query, initDatabase, seedDatabase } = require('./database');
-require('dotenv').config();
+const compression = require('compression');
+
+// Nuevos módulos
+const envConfig = require('./config/environment');
+const { validateEnvironment } = envConfig;
+const { helmetConfig, corsConfig } = require('./middleware/security.middleware');
+const { apiLimiter, loginLimiter } = require('./middleware/rateLimiter.middleware');
+const { authenticateToken, authorize, generateTokenPair } = require('./middleware/auth.middleware');
+const { errorHandler, notFound, AppError } = require('./middleware/errorHandler.middleware');
+const { validate, schemas, sanitize } = require('./middleware/validation.middleware');
+const logger = require('./utils/logger');
+const authService = require('./services/auth.service');
+const { query, initDatabase, seedDatabase, pool } = require('./database');
+const { runMigrations } = require('./migrations/run-migrations');
+
+// Validar variables de entorno al iniciar
+try {
+  validateEnvironment();
+} catch (error) {
+  console.error('❌ Error en configuración:', error.message);
+  process.exit(1);
+}
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'tu-secreto-super-seguro-cambiar-en-produccion';
+const PORT = envConfig.port;
 
-// Middleware
-app.use(cors());
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+// Trust proxy para rate limiting correcto
+app.set('trust proxy', 1);
 
-// Routes
-app.get('/api/health', (req, res) => {
-  res.json({
+// Middleware de seguridad
+app.use(helmetConfig);
+app.use(corsConfig);
+
+// Compresión
+app.use(compression());
+
+// Body parser
+app.use(bodyParser.json({ limit: '10mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
+
+// Rate limiting general (excepto health check)
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') {
+    return next();
+  }
+  apiLimiter(req, res, next);
+});
+
+// Logging middleware estructurado
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    const responseTime = Date.now() - start;
+    logger.logRequest(req, res, responseTime);
+  });
+  next();
+});
+
+// ============================================
+// RUTAS PÚBLICAS
+// ============================================
+
+// Health check
+app.get('/api/health', async (req, res) => {
+  const health = {
     status: 'ok',
     message: 'Servidor EcoVista funcionando correctamente',
     timestamp: new Date().toISOString(),
-    version: '1.0.0'
-  });
-});
+    version: '1.0.0',
+    uptime: process.uptime(),
+    checks: {}
+  };
 
-// Test dashboard endpoint (without auth for debugging)
-app.get('/api/dashboard/test', (req, res) => {
-  console.log('🧪 Test endpoint de dashboard llamado');
-  res.json({
-    message: 'Endpoint de dashboard está funcionando',
-    timestamp: new Date().toISOString()
-  });
-});
-
-// Test endpoint
-app.get('/api/test', (req, res) => {
-  res.json({
-    message: 'Endpoint de prueba funcionando',
-    timestamp: new Date().toISOString()
-  });
-});
-
-// Login endpoint
-app.post('/api/auth/login', async (req, res) => {
-  console.log('📥 Petición de login recibida:', { username: req.body.username, hasPassword: !!req.body.password });
+  // Verificar base de datos
   try {
-    const { username, password } = req.body;
-
-    if (!username || !password) {
-      console.log('❌ Login fallido: Usuario o contraseña faltantes');
-      return res.status(400).json({
-        error: 'Usuario y contraseña son requeridos'
-      });
-    }
-
-    // Buscar usuario en la base de datos
-    const result = await query(
-      'SELECT id, username, email, password FROM users WHERE username = $1',
-      [username]
-    );
-
-    if (result.rows.length === 0) {
-      console.log(`❌ Login fallido: Usuario "${username}" no encontrado`);
-      return res.status(401).json({
-        error: 'Credenciales inválidas'
-      });
-    }
-
-    const user = result.rows[0];
-
-    // Verificar contraseña
-    const validPassword = await bcrypt.compare(password, user.password);
-    if (!validPassword) {
-      console.log(`❌ Login fallido: Contraseña incorrecta para usuario "${username}"`);
-      return res.status(401).json({
-        error: 'Credenciales inválidas'
-      });
-    }
-
-    console.log(`✅ Login exitoso para usuario: ${username}`);
-
-    // Generar token JWT
-    const token = jwt.sign(
-      { id: user.id, username: user.username, email: user.email },
-      JWT_SECRET,
-      { expiresIn: '24h' }
-    );
-
-    res.json({
-      success: true,
-      token,
-      user: {
-        id: user.id,
-        username: user.username,
-        email: user.email
-      }
-    });
+    await query('SELECT 1');
+    health.checks.database = 'ok';
   } catch (error) {
-    console.error('Error en login:', error);
-    res.status(500).json({
-      error: 'Error al procesar el login'
-    });
+    health.checks.database = 'error';
+    health.status = 'degraded';
   }
+
+  const statusCode = health.status === 'ok' ? 200 : 503;
+  res.status(statusCode).json(health);
 });
 
-// Middleware para verificar token
-const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
+// ============================================
+// RUTAS DE AUTENTICACIÓN (Nuevas)
+// ============================================
 
-  if (!token) {
-    console.log(`❌ Token no proporcionado para ${req.method} ${req.path}`);
-    return res.status(401).json({ error: 'Token no proporcionado' });
-  }
+// Login con nuevo servicio
+app.post('/api/auth/login',
+  loginLimiter,
+  sanitize,
+  validate(schemas.login),
+  async (req, res, next) => {
+    try {
+      const { username, password } = req.body;
+      const ipAddress = req.ip || req.connection.remoteAddress;
 
-  jwt.verify(token, JWT_SECRET, (err, user) => {
-    if (err) {
-      console.log(`❌ Token inválido para ${req.method} ${req.path}:`, err.message);
-      return res.status(403).json({ error: 'Token inválido' });
+      const result = await authService.login(username, password, ipAddress);
+
+      res.json({
+        success: true,
+        ...result,
+        token: result.accessToken // Compatibilidad con cliente existente
+      });
+    } catch (error) {
+      next(error);
     }
-    req.user = user;
-    next();
-  });
-};
+  }
+);
 
-// Get sensors data endpoint
-app.get('/api/data', authenticateToken, async (req, res) => {
+// Refresh token
+app.post('/api/auth/refresh',
+  async (req, res, next) => {
+    try {
+      const { refreshToken } = req.body;
+
+      if (!refreshToken) {
+        return next(new AppError('Refresh token no proporcionado', 401));
+      }
+
+      const jwt = require('jsonwebtoken');
+      const decoded = jwt.verify(refreshToken, envConfig.jwt.refreshSecret);
+
+      // Obtener usuario completo
+      const userResult = await query(
+        `SELECT u.id, u.username, u.email, u.created_at,
+                COALESCE(
+                  (SELECT r.name FROM roles r 
+                   JOIN user_roles ur ON r.id = ur.role_id 
+                   WHERE ur.user_id = u.id LIMIT 1),
+                  'resident'
+                ) as role
+         FROM users u 
+         WHERE u.id = $1`,
+        [decoded.id]
+      );
+
+      if (userResult.rows.length === 0) {
+        return next(new AppError('Usuario no encontrado', 404));
+      }
+
+      const user = userResult.rows[0];
+      const tokens = generateTokenPair(user);
+
+      res.json({
+        success: true,
+        ...tokens
+      });
+    } catch (error) {
+      if (error.name === 'TokenExpiredError') {
+        return next(new AppError('Refresh token expirado', 401));
+      }
+      if (error.name === 'JsonWebTokenError') {
+        return next(new AppError('Refresh token inválido', 401));
+      }
+      next(error);
+    }
+  }
+);
+
+// Forgot password
+app.post('/api/auth/forgot-password',
+  sanitize,
+  validate(schemas.passwordReset),
+  async (req, res, next) => {
+    try {
+      const { email } = req.body;
+      const result = await authService.requestPasswordReset(email);
+
+      // En desarrollo, mostrar token (en producción se enviaría por email)
+      if (envConfig.nodeEnv === 'development' && result.resetToken) {
+        logger.warn('⚠️  MODO DESARROLLO: Token de reset expuesto', {
+          email: result.user.email,
+          token: result.resetToken
+        });
+        res.json({
+          success: true,
+          message: 'Email de recuperación enviado',
+          resetToken: result.resetToken,
+          warning: 'Este token solo se muestra en desarrollo'
+        });
+      } else {
+        res.json({
+          success: true,
+          message: 'Si el email existe, se enviará un enlace de recuperación'
+        });
+      }
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// Reset password
+app.post('/api/auth/reset-password',
+  sanitize,
+  validate(schemas.passwordResetConfirm),
+  async (req, res, next) => {
+    try {
+      const { token, newPassword } = req.body;
+      await authService.resetPassword(token, newPassword);
+
+      res.json({
+        success: true,
+        message: 'Contraseña actualizada correctamente'
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ============================================
+// RUTAS PROTEGIDAS
+// ============================================
+
+// Get sensors data
+app.get('/api/data', authenticateToken, async (req, res, next) => {
   try {
-    // Obtener sensores activos con su última lectura
     const result = await query(`
       SELECT 
         s.id,
@@ -159,20 +256,14 @@ app.get('/api/data', authenticateToken, async (req, res) => {
       timestamp: row.timestamp.toISOString()
     }));
 
-    res.json({
-      sensors
-    });
+    res.json({ sensors });
   } catch (error) {
-    console.error('Error al obtener datos:', error);
-    res.status(500).json({
-      error: 'Error al obtener datos de sensores'
-    });
+    next(error);
   }
 });
 
 // Dashboard endpoint
-app.get('/api/dashboard', authenticateToken, async (req, res) => {
-  console.log('📊 Petición de dashboard recibida:', { timeframe: req.query.timeframe, user: req.user?.username });
+app.get('/api/dashboard', authenticateToken, async (req, res, next) => {
   try {
     const timeframe = req.query.timeframe || '30';
     const days = parseInt(timeframe);
@@ -186,10 +277,7 @@ app.get('/api/dashboard', authenticateToken, async (req, res) => {
     const waterSensor = sensorsResult.rows.find(s => s.type === 'water');
     
     if (!electricitySensor || !waterSensor) {
-      console.error('❌ Sensores no encontrados. Ejecuta: node init-db.js');
-      return res.status(404).json({ 
-        error: 'Sensores no encontrados. Por favor, inicializa la base de datos ejecutando: node init-db.js' 
-      });
+      return next(new AppError('Sensores no encontrados. Por favor, inicializa la base de datos.', 404));
     }
 
     // Get current consumption (latest reading)
@@ -238,101 +326,239 @@ app.get('/api/dashboard', authenticateToken, async (req, res) => {
     const elecChange = ((currentElec - yesterdayElec) / yesterdayElec * 100).toFixed(1);
     const watChange = ((currentWat - yesterdayWat) / yesterdayWat * 100).toFixed(1);
 
-    // Get trends data (weekly for last 5 weeks)
+    // Calculate date range based on timeframe
+    const now = new Date();
+    const startDate = new Date(now);
+    startDate.setDate(startDate.getDate() - days);
+    startDate.setHours(0, 0, 0, 0);
+
+    // Get trends data based on timeframe
     const trends = [];
-    // Generate realistic weekly consumption data (in kWh/week)
-    const baseValues = [180, 195, 220, 200, 185]; // Current week values
-    const previousValues = [175, 190, 210, 195, 180]; // Previous week values
-    
-    for (let week = 0; week < 5; week++) {
-      const weekStart = new Date();
-      weekStart.setDate(weekStart.getDate() - (week * 7 + 7));
-      weekStart.setHours(0, 0, 0, 0);
-      const weekEnd = new Date(weekStart);
-      weekEnd.setDate(weekEnd.getDate() + 7);
+    if (days === 1) {
+      // For 1 day: show hourly data for today
+      for (let hour = 0; hour < 24; hour++) {
+        const hourStart = new Date(now);
+        hourStart.setHours(hour, 0, 0, 0);
+        const hourEnd = new Date(hourStart);
+        hourEnd.setHours(hour + 1, 0, 0, 0);
 
-      // Try to get real data, but use fallback if not enough data
-      const weekElec = await query(
-        `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3`,
-        [electricitySensor.id, weekStart, weekEnd]
-      );
+        const hourElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3`,
+          [electricitySensor.id, hourStart, hourEnd]
+        );
 
-      const prevWeekStart = new Date(weekStart);
-      prevWeekStart.setDate(prevWeekStart.getDate() - 7);
-      const prevWeekEnd = new Date(prevWeekStart);
-      prevWeekEnd.setDate(prevWeekEnd.getDate() + 7);
+        const prevHourStart = new Date(hourStart);
+        prevHourStart.setDate(prevHourStart.getDate() - 1);
+        const prevHourEnd = new Date(prevHourStart);
+        prevHourEnd.setHours(prevHourEnd.getHours() + 1);
 
-      const prevWeekElec = await query(
-        `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3`,
-        [electricitySensor.id, prevWeekStart, prevWeekEnd]
-      );
+        const prevHourElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3`,
+          [electricitySensor.id, prevHourStart, prevHourEnd]
+        );
 
-      // Use real data if available, otherwise use fallback
-      let current, previous;
-      if (weekElec.rows[0]?.count > 0) {
-        current = parseFloat(weekElec.rows[0].avg_value || 0) * 24 * 7;
-      } else {
-        current = baseValues[week] + (Math.random() * 20 - 10);
+        const current = hourElec.rows[0]?.count > 0 
+          ? parseFloat(hourElec.rows[0].avg_value || 0) 
+          : 0;
+        const previous = prevHourElec.rows[0]?.count > 0 
+          ? parseFloat(prevHourElec.rows[0].avg_value || 0) 
+          : 0;
+
+        trends.push({
+          current: Math.max(0, Math.round(current * 100) / 100),
+          previous: Math.max(0, Math.round(previous * 100) / 100),
+          label: `${String(hour).padStart(2, '0')}:00`
+        });
       }
+    } else if (days === 7) {
+      // For 7 days: show daily data
+      for (let day = 0; day < 7; day++) {
+        const dayStart = new Date(now);
+        dayStart.setDate(dayStart.getDate() - day);
+        dayStart.setHours(0, 0, 0, 0);
+        const dayEnd = new Date(dayStart);
+        dayEnd.setHours(23, 59, 59, 999);
 
-      if (prevWeekElec.rows[0]?.count > 0) {
-        previous = parseFloat(prevWeekElec.rows[0].avg_value || 0) * 24 * 7;
-      } else {
-        previous = previousValues[week] + (Math.random() * 20 - 10);
+        const dayElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp <= $3`,
+          [electricitySensor.id, dayStart, dayEnd]
+        );
+
+        const prevDayStart = new Date(dayStart);
+        prevDayStart.setDate(prevDayStart.getDate() - 7);
+        const prevDayEnd = new Date(prevDayStart);
+        prevDayEnd.setHours(23, 59, 59, 999);
+
+        const prevDayElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp <= $3`,
+          [electricitySensor.id, prevDayStart, prevDayEnd]
+        );
+
+        const current = dayElec.rows[0]?.count > 0 
+          ? parseFloat(dayElec.rows[0].avg_value || 0) * 24 
+          : 0;
+        const previous = prevDayElec.rows[0]?.count > 0 
+          ? parseFloat(prevDayElec.rows[0].avg_value || 0) * 24 
+          : 0;
+
+        const dayName = dayStart.toLocaleDateString('es-ES', { 
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short'
+        });
+        trends.unshift({
+          current: Math.max(0, Math.round(current)),
+          previous: Math.max(0, Math.round(previous)),
+          label: dayName
+        });
       }
+    } else {
+      // For 30 days: show weekly data (last 5 weeks)
+      for (let week = 0; week < 5; week++) {
+        const weekStart = new Date(now);
+        weekStart.setDate(weekStart.getDate() - (week * 7 + 7));
+        weekStart.setHours(0, 0, 0, 0);
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekEnd.getDate() + 7);
 
-      trends.push({
-        current: Math.max(0, Math.round(current)),
-        previous: Math.max(0, Math.round(previous))
-      });
+        const weekElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3`,
+          [electricitySensor.id, weekStart, weekEnd]
+        );
+
+        const prevWeekStart = new Date(weekStart);
+        prevWeekStart.setDate(prevWeekStart.getDate() - 7);
+        const prevWeekEnd = new Date(prevWeekStart);
+        prevWeekEnd.setDate(prevWeekEnd.getDate() + 7);
+
+        const prevWeekElec = await query(
+          `SELECT AVG(value) as avg_value, COUNT(*) as count FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3`,
+          [electricitySensor.id, prevWeekStart, prevWeekEnd]
+        );
+
+        const current = weekElec.rows[0]?.count > 0 
+          ? parseFloat(weekElec.rows[0].avg_value || 0) * 24 * 7 
+          : 0;
+        const previous = prevWeekElec.rows[0]?.count > 0 
+          ? parseFloat(prevWeekElec.rows[0].avg_value || 0) * 24 * 7 
+          : 0;
+
+        const weekStartDate = new Date(weekStart);
+        const weekEndDate = new Date(weekStart);
+        weekEndDate.setDate(weekEndDate.getDate() + 6);
+        
+        const weekLabel = weekStartDate.toLocaleDateString('es-ES', { 
+          day: 'numeric', 
+          month: 'short' 
+        }) + ' - ' + weekEndDate.toLocaleDateString('es-ES', { 
+          day: 'numeric', 
+          month: 'short' 
+        });
+        
+        trends.unshift({
+          current: Math.max(0, Math.round(current)),
+          previous: Math.max(0, Math.round(previous)),
+          label: weekLabel
+        });
+      }
+      if (days === 1) {
+        trends.reverse();
+      }
     }
 
-    // Get latest detailed readings (last 24 hours, hourly)
+    // Get latest detailed readings based on timeframe
     const latestReadings = [];
-    const now = new Date();
-    for (let i = 0; i < 24; i++) {
-      const readingTime = new Date(now);
-      readingTime.setHours(now.getHours() - i, 0, 0, 0);
-      const nextHour = new Date(readingTime);
-      nextHour.setHours(nextHour.getHours() + 1);
+    if (days === 1) {
+      for (let i = 23; i >= 0; i--) {
+        const readingTime = new Date(now);
+        readingTime.setHours(now.getHours() - i, 0, 0, 0);
+        const nextHour = new Date(readingTime);
+        nextHour.setHours(nextHour.getHours() + 1);
 
-      const elecReading = await query(
-        `SELECT value FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3
-         ORDER BY timestamp DESC LIMIT 1`,
-        [electricitySensor.id, readingTime, nextHour]
-      );
+        const elecReading = await query(
+          `SELECT value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3
+           ORDER BY timestamp DESC LIMIT 1`,
+          [electricitySensor.id, readingTime, nextHour]
+        );
 
-      const watReading = await query(
-        `SELECT value FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3
-         ORDER BY timestamp DESC LIMIT 1`,
-        [waterSensor.id, readingTime, nextHour]
-      );
+        const watReading = await query(
+          `SELECT value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp < $3
+           ORDER BY timestamp DESC LIMIT 1`,
+          [waterSensor.id, readingTime, nextHour]
+        );
 
-      const date = readingTime.toISOString().split('T')[0];
-      const time = readingTime.toLocaleTimeString('es-ES', { 
-        hour: '2-digit', 
-        minute: '2-digit',
-        hour12: true 
-      });
+        const date = readingTime.toISOString().split('T')[0];
+        const time = readingTime.toLocaleTimeString('es-ES', { 
+          hour: '2-digit', 
+          minute: '2-digit',
+          hour12: true 
+        });
 
-      latestReadings.push({
-        date: date,
-        time: time,
-        electricity: parseFloat(elecReading.rows[0]?.value || 0).toFixed(2),
-        water: parseFloat(watReading.rows[0]?.value || 0).toFixed(2)
-      });
+        latestReadings.push({
+          date: date,
+          time: time,
+          electricity: parseFloat(elecReading.rows[0]?.value || 0).toFixed(2),
+          water: parseFloat(watReading.rows[0]?.value || 0).toFixed(2)
+        });
+      }
+    } else {
+      for (let day = days - 1; day >= 0; day--) {
+        const dayStart = new Date(now);
+        dayStart.setDate(dayStart.getDate() - day);
+        dayStart.setHours(0, 0, 0, 0);
+        const dayEnd = new Date(dayStart);
+        dayEnd.setHours(23, 59, 59, 999);
+
+        const elecReading = await query(
+          `SELECT AVG(value) as avg_value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp <= $3`,
+          [electricitySensor.id, dayStart, dayEnd]
+        );
+
+        const watReading = await query(
+          `SELECT AVG(value) as avg_value FROM sensor_readings 
+           WHERE sensor_id = $1 
+           AND timestamp >= $2 
+           AND timestamp <= $3`,
+          [waterSensor.id, dayStart, dayEnd]
+        );
+
+        const date = dayStart.toISOString().split('T')[0];
+        const dayName = dayStart.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+
+        latestReadings.push({
+          date: date,
+          time: dayName,
+          electricity: parseFloat(elecReading.rows[0]?.avg_value || 0).toFixed(2),
+          water: parseFloat(watReading.rows[0]?.avg_value || 0).toFixed(2)
+        });
+      }
     }
 
     res.json({
@@ -346,34 +572,20 @@ app.get('/api/dashboard', authenticateToken, async (req, res) => {
       readings: latestReadings.reverse()
     });
   } catch (error) {
-    console.error('Error al obtener datos del dashboard:', error);
-    console.error('Stack:', error.stack);
-    res.status(500).json({
-      error: 'Error al obtener datos del dashboard',
-      message: error.message
-    });
+    next(error);
   }
 });
 
-// Reports endpoint
-app.get('/api/reports', authenticateToken, async (req, res) => {
-  console.log('📊 Petición de informes recibida:', { 
-    startDate: req.query.startDate, 
-    endDate: req.query.endDate,
-    period: req.query.period,
-    user: req.user?.username 
-  });
-  
+// Reports endpoint (mantener lógica original pero con nuevo manejo de errores)
+app.get('/api/reports', authenticateToken, async (req, res, next) => {
   try {
     const startDate = req.query.startDate ? new Date(req.query.startDate) : new Date();
     const endDate = req.query.endDate ? new Date(req.query.endDate) : new Date();
-    const period = req.query.period || 'monthly'; // monthly, weekly, daily
+    const period = req.query.period || 'monthly';
     
-    // Set time to start/end of day
     startDate.setHours(0, 0, 0, 0);
     endDate.setHours(23, 59, 59, 999);
     
-    // Get electricity and water sensors
     const sensorsResult = await query(
       `SELECT id, type FROM sensors WHERE type IN ('electricity', 'water')`
     );
@@ -382,60 +594,110 @@ app.get('/api/reports', authenticateToken, async (req, res) => {
     const waterSensor = sensorsResult.rows.find(s => s.type === 'water');
     
     if (!electricitySensor || !waterSensor) {
-      return res.status(404).json({ 
-        error: 'Sensores no encontrados' 
-      });
+      return next(new AppError('Sensores no encontrados', 404));
     }
 
-    // Calculate number of weeks in the date range
-    const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
-    const numWeeks = Math.ceil(daysDiff / 7);
-    const weeksToShow = Math.min(numWeeks, 4); // Show max 4 weeks
-    
-    // Get weekly consumption data for electricity
-    const electricityWeeklyData = [];
-    const waterWeeklyData = [];
+    const electricityData = [];
+    const waterData = [];
     let totalElectricity = 0;
     let totalWater = 0;
     
-    for (let week = 0; week < weeksToShow; week++) {
-      const weekStart = new Date(startDate);
-      weekStart.setDate(weekStart.getDate() + (week * 7));
-      weekStart.setHours(0, 0, 0, 0);
-      const weekEnd = new Date(weekStart);
-      weekEnd.setDate(weekEnd.getDate() + 7);
-      if (weekEnd > endDate) weekEnd = new Date(endDate);
+    if (period === 'monthly') {
+      const currentDate = new Date(startDate);
+      while (currentDate <= endDate) {
+        const monthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+        const monthEnd = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0, 23, 59, 59, 999);
+        
+        if (monthStart < startDate) monthStart.setTime(startDate.getTime());
+        if (monthEnd > endDate) monthEnd.setTime(endDate.getTime());
+        
+        const monthElec = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [electricitySensor.id, monthStart, monthEnd]
+        );
+        
+        const monthWat = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [waterSensor.id, monthStart, monthEnd]
+        );
+        
+        const elecValue = monthElec.rows[0]?.total ? parseFloat(monthElec.rows[0].total) : 0;
+        const watValue = monthWat.rows[0]?.total ? parseFloat(monthWat.rows[0].total) : 0;
+        
+        electricityData.push(Math.round(elecValue));
+        waterData.push(Math.round(watValue));
+        totalElectricity += elecValue;
+        totalWater += watValue;
+        
+        currentDate.setMonth(currentDate.getMonth() + 1);
+      }
+    } else if (period === 'weekly') {
+      const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+      const numWeeks = Math.ceil(daysDiff / 7);
+      const weeksToShow = Math.min(numWeeks, 12);
       
-      // Get electricity consumption for this week
-      const weekElec = await query(
-        `SELECT SUM(value) as total, AVG(value) as avg_value, COUNT(*) as count 
-         FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3`,
-        [electricitySensor.id, weekStart, weekEnd]
-      );
-      
-      // Get water consumption for this week
-      const weekWat = await query(
-        `SELECT SUM(value) as total, AVG(value) as avg_value, COUNT(*) as count 
-         FROM sensor_readings 
-         WHERE sensor_id = $1 
-         AND timestamp >= $2 
-         AND timestamp < $3`,
-        [waterSensor.id, weekStart, weekEnd]
-      );
-      
-      const elecValue = weekElec.rows[0]?.total ? parseFloat(weekElec.rows[0].total) : 0;
-      const watValue = weekWat.rows[0]?.total ? parseFloat(weekWat.rows[0].total) : 0;
-      
-      electricityWeeklyData.push(Math.round(elecValue));
-      waterWeeklyData.push(Math.round(watValue));
-      totalElectricity += elecValue;
-      totalWater += watValue;
+      for (let week = 0; week < weeksToShow; week++) {
+        const weekStart = new Date(startDate);
+        weekStart.setDate(weekStart.getDate() + (week * 7));
+        weekStart.setHours(0, 0, 0, 0);
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekEnd.getDate() + 7);
+        if (weekEnd > endDate) weekEnd.setTime(endDate.getTime());
+        
+        const weekElec = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [electricitySensor.id, weekStart, weekEnd]
+        );
+        
+        const weekWat = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [waterSensor.id, weekStart, weekEnd]
+        );
+        
+        const elecValue = weekElec.rows[0]?.total ? parseFloat(weekElec.rows[0].total) : 0;
+        const watValue = weekWat.rows[0]?.total ? parseFloat(weekWat.rows[0].total) : 0;
+        
+        electricityData.push(Math.round(elecValue));
+        waterData.push(Math.round(watValue));
+        totalElectricity += elecValue;
+        totalWater += watValue;
+      }
+    } else {
+      const currentDate = new Date(startDate);
+      while (currentDate <= endDate) {
+        const dayStart = new Date(currentDate);
+        dayStart.setHours(0, 0, 0, 0);
+        const dayEnd = new Date(currentDate);
+        dayEnd.setHours(23, 59, 59, 999);
+        
+        const dayElec = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [electricitySensor.id, dayStart, dayEnd]
+        );
+        
+        const dayWat = await query(
+          `SELECT SUM(value) as total FROM sensor_readings 
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp <= $3`,
+          [waterSensor.id, dayStart, dayEnd]
+        );
+        
+        const elecValue = dayElec.rows[0]?.total ? parseFloat(dayElec.rows[0].total) : 0;
+        const watValue = dayWat.rows[0]?.total ? parseFloat(dayWat.rows[0].total) : 0;
+        
+        electricityData.push(Math.round(elecValue));
+        waterData.push(Math.round(watValue));
+        totalElectricity += elecValue;
+        totalWater += watValue;
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+      }
     }
     
-    // Get detailed daily readings
     const detailedReadings = [];
     const currentDate = new Date(startDate);
     
@@ -445,7 +707,6 @@ app.get('/api/reports', authenticateToken, async (req, res) => {
       const dayEnd = new Date(currentDate);
       dayEnd.setHours(23, 59, 59, 999);
       
-      // Get hourly readings for this day
       for (let hour = 0; hour < 24; hour++) {
         const hourStart = new Date(dayStart);
         hourStart.setHours(hour, 0, 0, 0);
@@ -454,18 +715,14 @@ app.get('/api/reports', authenticateToken, async (req, res) => {
         
         const elecReading = await query(
           `SELECT value FROM sensor_readings 
-           WHERE sensor_id = $1 
-           AND timestamp >= $2 
-           AND timestamp < $3
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp < $3
            ORDER BY timestamp DESC LIMIT 1`,
           [electricitySensor.id, hourStart, hourEnd]
         );
         
         const watReading = await query(
           `SELECT value FROM sensor_readings 
-           WHERE sensor_id = $1 
-           AND timestamp >= $2 
-           AND timestamp < $3
+           WHERE sensor_id = $1 AND timestamp >= $2 AND timestamp < $3
            ORDER BY timestamp DESC LIMIT 1`,
           [waterSensor.id, hourStart, hourEnd]
         );
@@ -491,24 +748,20 @@ app.get('/api/reports', authenticateToken, async (req, res) => {
     }
     
     res.json({
-      electricityWeekly: electricityWeeklyData,
-      waterWeekly: waterWeeklyData,
+      electricityWeekly: electricityData,
+      waterWeekly: waterData,
       totalElectricity: Math.round(totalElectricity),
       totalWater: Math.round(totalWater),
-      detailedReadings: detailedReadings.slice(0, 100) // Limit to 100 readings
+      detailedReadings: detailedReadings.slice(0, 100),
+      period: period
     });
   } catch (error) {
-    console.error('Error al obtener informes:', error);
-    console.error('Stack:', error.stack);
-    res.status(500).json({
-      error: 'Error al obtener informes',
-      message: error.message
-    });
+    next(error);
   }
 });
 
 // Get sensor readings history
-app.get('/api/sensors/:id/readings', authenticateToken, async (req, res) => {
+app.get('/api/sensors/:id/readings', authenticateToken, async (req, res, next) => {
   try {
     const sensorId = parseInt(req.params.id);
     const limit = parseInt(req.query.limit) || 100;
@@ -529,158 +782,393 @@ app.get('/api/sensors/:id/readings', authenticateToken, async (req, res) => {
       }))
     });
   } catch (error) {
-    console.error('Error al obtener lecturas:', error);
-    res.status(500).json({
-      error: 'Error al obtener lecturas del sensor'
-    });
+    next(error);
   }
 });
 
-// Create new sensor reading (for IoT devices)
-app.post('/api/sensors/:id/readings', authenticateToken, async (req, res) => {
+// Get ThingSpeak configuration
+app.get('/api/thingspeak/config', authenticateToken, async (req, res, next) => {
   try {
-    const sensorId = parseInt(req.params.id);
-    const { value } = req.body;
-
-    if (!value && value !== 0) {
-      return res.status(400).json({
-        error: 'El valor es requerido'
+    const fs = require('fs');
+    const path = require('path');
+    
+    const configPath = path.join(__dirname, '..', 'thingspeak_config.json');
+    
+    try {
+      const configData = fs.readFileSync(configPath, 'utf8');
+      const config = JSON.parse(configData);
+      
+      res.json({
+        channelId: config.thingspeak?.channel_id || '',
+        hasConfig: !!(config.thingspeak?.channel_id && config.thingspeak?.write_api_key),
+        fieldMapping: config.thingspeak?.field_mapping || {
+          electricity: 'field1',
+          water: 'field2'
+        },
+        fieldNames: config.thingspeak?.field_names || {
+          field1: 'Consumo Electricidad (kWh)',
+          field2: 'Consumo Agua (Litros)'
+        }
+      });
+    } catch (error) {
+      res.json({
+        channelId: '',
+        hasConfig: false,
+        fieldMapping: {
+          electricity: 'field1',
+          water: 'field2'
+        },
+        fieldNames: {
+          field1: 'Consumo Electricidad (kWh)',
+          field2: 'Consumo Agua (Litros)'
+        }
       });
     }
-
-    const result = await query(
-      `INSERT INTO sensor_readings (sensor_id, value, timestamp) 
-       VALUES ($1, $2, CURRENT_TIMESTAMP) 
-       RETURNING id, value, timestamp`,
-      [sensorId, value]
-    );
-
-    res.status(201).json({
-      success: true,
-      reading: {
-        id: result.rows[0].id,
-        value: parseFloat(result.rows[0].value),
-        timestamp: result.rows[0].timestamp.toISOString()
-      }
-    });
   } catch (error) {
-    console.error('Error al crear lectura:', error);
-    res.status(500).json({
-      error: 'Error al crear lectura'
-    });
+    next(error);
   }
 });
 
-// Error handling middleware
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({
-    error: 'Algo salió mal!',
-    message: err.message
-  });
+// Create new sensor reading
+app.post('/api/sensors/:id/readings', 
+  authenticateToken, 
+  sanitize,
+  validate(schemas.sensorReading),
+  async (req, res, next) => {
+    try {
+      const sensorId = parseInt(req.params.id);
+      const { value } = req.body;
+
+      const result = await query(
+        `INSERT INTO sensor_readings (sensor_id, value, timestamp) 
+         VALUES ($1, $2, CURRENT_TIMESTAMP) 
+         RETURNING id, value, timestamp`,
+        [sensorId, value]
+      );
+
+      res.status(201).json({
+        success: true,
+        reading: {
+          id: result.rows[0].id,
+          value: parseFloat(result.rows[0].value),
+          timestamp: result.rows[0].timestamp.toISOString()
+        }
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ============================================
+// RUTAS DE USUARIO
+// ============================================
+
+// Get user profile
+app.get('/api/user/profile', authenticateToken, async (req, res, next) => {
+  try {
+    const result = await query(
+      'SELECT id, username, email, created_at FROM users WHERE id = $1',
+      [req.user.id]
+    );
+    
+    if (result.rows.length === 0) {
+      return next(new AppError('Usuario no encontrado', 404));
+    }
+    
+    res.json({ user: result.rows[0] });
+  } catch (error) {
+    next(error);
+  }
 });
+
+// Update user profile
+app.put('/api/user/profile', 
+  authenticateToken,
+  sanitize,
+  validate(schemas.updateUser),
+  async (req, res, next) => {
+    try {
+      const { email } = req.body;
+      
+      const result = await query(
+        'UPDATE users SET email = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING id, username, email',
+        [email, req.user.id]
+      );
+      
+      if (result.rows.length === 0) {
+        return next(new AppError('Usuario no encontrado', 404));
+      }
+      
+      res.json({ success: true, user: result.rows[0] });
+    } catch (error) {
+      if (error.code === '23505') {
+        return next(new AppError('El correo electrónico ya está en uso', 400));
+      }
+      next(error);
+    }
+  }
+);
+
+// Change password
+app.put('/api/user/password', 
+  authenticateToken,
+  sanitize,
+  validate(schemas.changePassword),
+  async (req, res, next) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      await authService.changePassword(req.user.id, currentPassword, newPassword);
+      res.json({ success: true, message: 'Contraseña actualizada correctamente' });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ============================================
+// RUTAS DE ADMINISTRACIÓN (Solo admin)
+// ============================================
+
+// Get all users (admin only)
+app.get('/api/users', authenticateToken, authorize('admin'), async (req, res, next) => {
+  try {
+    const result = await query(
+      `SELECT u.id, u.username, u.email, u.created_at,
+              COALESCE(
+                (SELECT r.name FROM roles r 
+                 JOIN user_roles ur ON r.id = ur.role_id 
+                 WHERE ur.user_id = u.id LIMIT 1),
+                'resident'
+              ) as role
+       FROM users u 
+       ORDER BY u.created_at DESC`
+    );
+    
+    res.json({ users: result.rows });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Create user (admin only)
+app.post('/api/users', 
+  authenticateToken, 
+  authorize('admin'),
+  sanitize,
+  validate(schemas.createUser),
+  async (req, res, next) => {
+    try {
+      const { username, email, password } = req.body;
+      const bcrypt = require('bcryptjs');
+      const hashedPassword = await bcrypt.hash(password, 10);
+      
+      const result = await query(
+        'INSERT INTO users (username, email, password) VALUES ($1, $2, $3) RETURNING id, username, email, created_at',
+        [username, email, hashedPassword]
+      );
+      
+      // Asignar rol resident por defecto
+      const residentRole = await query('SELECT id FROM roles WHERE name = $1', ['resident']);
+      if (residentRole.rows.length > 0) {
+        await query(
+          'INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+          [result.rows[0].id, residentRole.rows[0].id]
+        );
+      }
+      
+      res.status(201).json({ success: true, user: result.rows[0] });
+    } catch (error) {
+      if (error.code === '23505') {
+        return next(new AppError('El usuario o correo ya existe', 400));
+      }
+      next(error);
+    }
+  }
+);
+
+// Update user (admin only)
+app.put('/api/users/:id', 
+  authenticateToken, 
+  authorize('admin'),
+  sanitize,
+  validate(schemas.updateUser),
+  async (req, res, next) => {
+    try {
+      const { email } = req.body;
+      const userId = parseInt(req.params.id);
+      
+      const result = await query(
+        'UPDATE users SET email = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING id, username, email, created_at',
+        [email, userId]
+      );
+      
+      if (result.rows.length === 0) {
+        return next(new AppError('Usuario no encontrado', 404));
+      }
+      
+      res.json({ success: true, user: result.rows[0] });
+    } catch (error) {
+      if (error.code === '23505') {
+        return next(new AppError('El correo electrónico ya está en uso', 400));
+      }
+      next(error);
+    }
+  }
+);
+
+// Delete user (admin only)
+app.delete('/api/users/:id', authenticateToken, authorize('admin'), async (req, res, next) => {
+  try {
+    const userId = parseInt(req.params.id);
+    
+    if (userId === req.user.id) {
+      return next(new AppError('No puedes eliminar tu propio usuario', 400));
+    }
+    
+    const result = await query('DELETE FROM users WHERE id = $1 RETURNING id', [userId]);
+    
+    if (result.rows.length === 0) {
+      return next(new AppError('Usuario no encontrado', 404));
+    }
+    
+    res.json({ success: true, message: 'Usuario eliminado correctamente' });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ============================================
+// MANEJO DE ERRORES Y 404
+// ============================================
 
 // 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    error: 'Ruta no encontrada'
-  });
-});
+app.use(notFound);
 
-// Initialize database and start server
+// Error handler (debe ser el último)
+app.use(errorHandler);
+
+// ============================================
+// INICIALIZACIÓN DEL SERVIDOR
+// ============================================
+
 const startServer = async () => {
-  console.log('🚀 Iniciando servidor...');
-  console.log(`📋 Rutas registradas:`);
-  console.log(`   - GET  /api/health`);
-  console.log(`   - POST /api/auth/login`);
-  console.log(`   - GET  /api/data`);
-  console.log(`   - GET  /api/dashboard`);
-  console.log(`   - GET  /api/sensors/:id/readings`);
+  logger.info('🚀 Iniciando servidor EcoVista...');
   
   // Intentar crear la base de datos si no existe
   try {
     const { Client } = require('pg');
     const adminClient = new Client({
-      host: process.env.DB_HOST || 'localhost',
-      port: process.env.DB_PORT || 5432,
+      host: envConfig.database.host,
+      port: envConfig.database.port,
       database: 'postgres',
-      user: process.env.DB_USER || 'postgres',
-      password: process.env.DB_PASSWORD || 'postgres',
+      user: envConfig.database.user,
+      password: envConfig.database.password,
     });
     
-    console.log('🔄 Verificando/Creando base de datos...');
+    logger.info('🔄 Verificando/Creando base de datos...');
     await adminClient.connect();
     
-    const dbName = process.env.DB_NAME || 'ecovista';
     const dbCheck = await adminClient.query(
       `SELECT 1 FROM pg_database WHERE datname = $1`,
-      [dbName]
+      [envConfig.database.name]
     );
 
     if (dbCheck.rows.length === 0) {
-      await adminClient.query(`CREATE DATABASE ${dbName}`);
-      console.log(`✅ Base de datos "${dbName}" creada exitosamente`);
+      await adminClient.query(`CREATE DATABASE ${envConfig.database.name}`);
+      logger.info(`✅ Base de datos "${envConfig.database.name}" creada exitosamente`);
     } else {
-      console.log(`ℹ️  La base de datos "${dbName}" ya existe`);
+      logger.info(`ℹ️  La base de datos "${envConfig.database.name}" ya existe`);
     }
     
     await adminClient.end();
   } catch (error) {
     if (error.code === '28P01') {
-      console.error('❌ Error de autenticación con PostgreSQL');
-      console.error('📝 Por favor, actualiza el archivo .env con la contraseña correcta de PostgreSQL');
-      console.error('   Edita: plataforma-iot-ecovista/server/.env');
-      console.error('   Cambia: DB_PASSWORD=tu_contraseña_postgres');
+      logger.error('❌ Error de autenticación con PostgreSQL');
+      logger.error('📝 Por favor, actualiza el archivo .env con la contraseña correcta');
     } else if (error.code === 'ECONNREFUSED') {
-      console.error('❌ No se puede conectar a PostgreSQL');
-      console.error('📝 Asegúrate de que PostgreSQL esté instalado y corriendo');
+      logger.error('❌ No se puede conectar a PostgreSQL');
+      logger.error('📝 Asegúrate de que PostgreSQL esté instalado y corriendo');
     } else {
-      console.log('ℹ️  No se pudo verificar/crear la base de datos automáticamente:', error.message);
+      logger.warn('ℹ️  No se pudo verificar/crear la base de datos automáticamente:', error.message);
     }
   }
   
   try {
     // Initialize database
-    console.log('🔄 Inicializando tablas de base de datos...');
+    logger.info('🔄 Inicializando tablas de base de datos...');
     await initDatabase();
     await seedDatabase();
-    console.log('✅ Base de datos inicializada correctamente');
-  } catch (error) {
-    console.error('⚠️  Advertencia: Error al conectar con la base de datos:', error.message);
-    if (error.code === 'ECONNREFUSED') {
-      console.error('⚠️  PostgreSQL no está corriendo. Por favor inicia el servicio de PostgreSQL.');
-    } else if (error.code === '28P01') {
-      console.error('⚠️  Error de autenticación. Verifica usuario y contraseña en .env');
-    } else if (error.code === '3D000') {
-      console.error('⚠️  La base de datos no existe. Ejecuta: node init-db.js');
+    logger.info('✅ Base de datos inicializada correctamente');
+
+    // Ejecutar migraciones
+    logger.info('🔄 Ejecutando migraciones...');
+    await runMigrations();
+    logger.info('✅ Migraciones ejecutadas');
+    
+    // Asegurar que el usuario admin tenga el rol admin
+    try {
+      const adminUser = await query('SELECT id FROM users WHERE username = $1', ['admin']);
+      const adminRole = await query('SELECT id FROM roles WHERE name = $1', ['admin']);
+      
+      if (adminUser.rows.length > 0 && adminRole.rows.length > 0) {
+        await query(
+          'INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2) ON CONFLICT (user_id, role_id) DO NOTHING',
+          [adminUser.rows[0].id, adminRole.rows[0].id]
+        );
+        logger.info('✅ Rol admin verificado/asignado al usuario admin');
+      }
+    } catch (error) {
+      logger.warn('⚠️  Advertencia al verificar rol admin:', error.message);
     }
-    console.log('⚠️  El servidor iniciará pero algunas funcionalidades pueden no estar disponibles.');
+  } catch (error) {
+    logger.error('⚠️  Advertencia: Error al conectar con la base de datos:', error.message);
+    if (error.code === 'ECONNREFUSED') {
+      logger.error('⚠️  PostgreSQL no está corriendo. Por favor inicia el servicio.');
+    } else if (error.code === '28P01') {
+      logger.error('⚠️  Error de autenticación. Verifica usuario y contraseña en .env');
+    } else if (error.code === '3D000') {
+      logger.error('⚠️  La base de datos no existe.');
+    }
+    logger.warn('⚠️  El servidor iniciará pero algunas funcionalidades pueden no estar disponibles.');
   }
   
-  // Start server regardless of database connection
+  // Start server
   try {
     app.listen(PORT, () => {
-      console.log(`\n${'='.repeat(60)}`);
-      console.log(`✅ Servidor corriendo en http://localhost:${PORT}`);
-      console.log(`${'='.repeat(60)}`);
-      console.log(`📡 Endpoints disponibles:`);
-      console.log(`   GET  http://localhost:${PORT}/api/health`);
-      console.log(`   GET  http://localhost:${PORT}/api/test`);
-      console.log(`   POST http://localhost:${PORT}/api/auth/login`);
-      console.log(`   GET  http://localhost:${PORT}/api/data (requiere auth)`);
-      console.log(`   GET  http://localhost:${PORT}/api/dashboard (requiere auth)`);
-      console.log(`   GET  http://localhost:${PORT}/api/reports (requiere auth)`);
-      console.log(`   GET  http://localhost:${PORT}/api/dashboard/test (sin auth - prueba)`);
-      console.log(`${'='.repeat(60)}\n`);
+      logger.info(`\n${'='.repeat(60)}`);
+      logger.info(`✅ Servidor corriendo en http://localhost:${PORT}`);
+      logger.info(`${'='.repeat(60)}`);
+      logger.info(`📡 Ambiente: ${envConfig.nodeEnv}`);
+      logger.info(`📋 Endpoints principales:`);
+      logger.info(`   GET  http://localhost:${PORT}/api/health`);
+      logger.info(`   POST http://localhost:${PORT}/api/auth/login`);
+      logger.info(`   POST http://localhost:${PORT}/api/auth/refresh`);
+      logger.info(`   POST http://localhost:${PORT}/api/auth/forgot-password`);
+      logger.info(`   POST http://localhost:${PORT}/api/auth/reset-password`);
+      logger.info(`   GET  http://localhost:${PORT}/api/dashboard (requiere auth)`);
+      logger.info(`   GET  http://localhost:${PORT}/api/users (requiere auth - admin)`);
+      logger.info(`${'='.repeat(60)}\n`);
     });
   } catch (error) {
-    console.error('❌ Error al iniciar el servidor:', error);
+    logger.error('❌ Error al iniciar el servidor:', error);
     process.exit(1);
   }
 };
 
-startServer().catch(error => {
-  console.error('❌ Error fatal al iniciar:', error);
+// Manejar errores no capturados
+process.on('unhandledRejection', (reason, promise) => {
+  logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
   process.exit(1);
 });
 
+process.on('uncaughtException', (error) => {
+  logger.error('Uncaught Exception:', error);
+  process.exit(1);
+});
+
+// Iniciar servidor
+startServer().catch(error => {
+  logger.error('❌ Error fatal al iniciar:', error);
+  process.exit(1);
+});
