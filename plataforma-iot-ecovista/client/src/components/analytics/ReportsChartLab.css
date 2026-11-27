@@ -1,0 +1,104 @@
+.report-chart-lab {
+  margin: 1.5rem 0;
+}
+
+.report-chart-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.report-chart-lab-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.report-chart-lab-types button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #d0d3d6;
+  border-radius: 8px;
+  background: white;
+  color: #444;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.report-chart-lab-types button:hover {
+  border-color: #9db838;
+  color: #2c3e50;
+}
+
+.report-chart-lab-types button.active {
+  background: linear-gradient(135deg, #9db838 0%, #8a9d2b 100%);
+  color: white;
+  border-color: #8a9d2b;
+}
+
+.dark-mode .report-chart-lab-types button {
+  background: #2d2d30;
+  border-color: #4a4a4d;
+  color: #c8c6c1;
+}
+
+.dark-mode .report-chart-lab-types button.active {
+  color: #fff;
+}
+
+.report-chart-lab-dual {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #4a5568;
+  cursor: pointer;
+  user-select: none;
+}
+
+.report-chart-lab-png {
+  margin-left: auto;
+  padding: 0.45rem 0.9rem;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.report-chart-lab-png:hover {
+  background: #1a252f;
+}
+
+.report-chart-lab-note {
+  font-size: 0.82rem;
+  color: #6c757d;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+  max-width: 720px;
+}
+
+.report-chart-lab-plot {
+  background: var(--rcl-bg, white);
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 0.5rem 0.5rem 0.25rem;
+}
+
+.dark-mode .report-chart-lab-plot {
+  --rcl-bg: #1e1e1e;
+  border-color: #3d3d42;
+}
+
+.report-chart-lab-h {
+  min-height: 400px;
+  width: 100%;
+}
+
+.report-chart-lab-empty {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}

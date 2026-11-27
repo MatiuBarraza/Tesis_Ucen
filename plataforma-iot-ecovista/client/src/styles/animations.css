@@ -1,0 +1,87 @@
+/**
+ * EcoVista — utilidades de animación reutilizables
+ */
+
+@keyframes ecoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ecoScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ecoPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes ecoShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@keyframes ecoSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.eco-animate-fade-up {
+  animation: ecoFadeUp 0.4s var(--eco-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.eco-animate-scale-in {
+  animation: ecoScaleIn 0.35s var(--eco-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.eco-stagger-1 { animation-delay: 0.05s; }
+.eco-stagger-2 { animation-delay: 0.1s; }
+.eco-stagger-3 { animation-delay: 0.15s; }
+.eco-stagger-4 { animation-delay: 0.2s; }
+.eco-stagger-5 { animation-delay: 0.25s; }
+
+.eco-hover-lift,
+.eco-surface-hover {
+  transition: border-color var(--eco-transition), box-shadow var(--eco-transition);
+}
+
+.eco-hover-lift:hover,
+.eco-surface-hover:hover {
+  transform: none;
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+}
+
+.eco-pulse {
+  animation: ecoPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-animate-fade-up,
+  .eco-animate-scale-in,
+  .eco-pulse {
+    animation: none !important;
+  }
+  .eco-hover-lift:hover {
+    transform: none !important;
+  }
+}

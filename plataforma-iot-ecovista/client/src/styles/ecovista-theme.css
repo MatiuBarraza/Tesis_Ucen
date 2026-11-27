@@ -1,0 +1,1344 @@
+/**
+ * EcoVista — Sistema visual v2.0 (SaaS premium con identidad IoT)
+ * Inter · IBM Plex Mono · Verde EcoVista (#7BC043) + Slate + Signals
+ * Fuente de verdad: .interface-design/system.md v2.0
+ */
+
+:root {
+  /* ============================================================
+     ESCALA BRAND · Verde EcoVista (sustentabilidad)
+     ============================================================ */
+  --brand-50:  #F1F8E5;
+  --brand-100: #DDF0BD;
+  --brand-200: #C6E68F;
+  --brand-300: #ADDB5E;
+  --brand-400: #99D047;
+  --brand-500: #7BC043;
+  --brand-600: #61A032;
+  --brand-700: #4E8128;
+  --brand-800: #3F6722;
+  --brand-900: #34521F;
+  --brand-950: #1B2D0F;
+
+  /* ============================================================
+     ESCALA SLATE · Neutros (cool)
+     ============================================================ */
+  --slate-50:  #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+  --slate-950: #020617;
+
+  /* ============================================================
+     SIGNALS · Semáforo discreto
+     ============================================================ */
+  --danger-500:  #EF4444;
+  --danger-600:  #DC2626;
+  --warning-500: #F59E0B;
+  --warning-600: #D97706;
+  --success-500: #22C55E;
+  --success-600: #16A34A;
+  --info-500:    #3B82F6;
+  --info-600:    #2563EB;
+
+  /* ============================================================
+     SEMÁNTICOS · Light mode
+     ============================================================ */
+  --surface-page:        var(--slate-50);
+  --surface-card:        #FFFFFF;
+  --surface-raised:      #FFFFFF;
+  --surface-sunken:      var(--slate-100);
+  --surface-instrument:  var(--slate-100);
+  --surface-overlay:     rgba(15, 23, 42, 0.48);
+  --surface-base:        var(--slate-50);
+
+  --text-primary:        var(--slate-800);
+  --text-secondary:      var(--slate-500);
+  --text-tertiary:       var(--slate-400);
+  --text-muted:          var(--slate-400);
+  --text-on-brand:       #FFFFFF;
+
+  --border-subtle:       var(--slate-200);
+  --border-default:      var(--slate-300);
+  --border-strong:       var(--slate-400);
+  --border-focus:        var(--brand-500);
+  --border-soft:         var(--slate-200);
+  --border-standard:     var(--slate-200);
+  --border-emphasis:     var(--slate-300);
+
+  --accent:              var(--brand-500);
+  --accent-hover:        var(--brand-600);
+  --accent-pressed:      var(--brand-700);
+  --accent-muted:        var(--brand-50);
+
+  --signal-ok:           var(--success-500);
+  --signal-warn:         var(--warning-500);
+  --signal-critical:     var(--danger-500);
+  --signal-info:         var(--info-500);
+  --signal-fresh:        var(--warning-500);
+  --signal-stale:        var(--slate-400);
+
+  --resource-electric:   var(--warning-500);
+  --resource-water:      var(--info-500);
+  --resource-water-grey: var(--slate-500);
+  --resource-water-fresh: var(--info-500);
+  --resource-co2:        var(--slate-600);
+  --resource-iot:        var(--brand-500);
+
+  /* ============================================================
+     TIPOGRAFÍA
+     ============================================================ */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Courier New', monospace;
+
+  /* ============================================================
+     RADIUS
+     ============================================================ */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-pill: 999px;
+  --radius-input: var(--radius-sm);
+  --radius-button: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --radius-instrument: var(--radius-lg);
+  --radius-modal: var(--radius-xl);
+
+  /* ============================================================
+     ELEVATION · Shadow tokens
+     ============================================================ */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.10), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  --shadow-focus-brand: 0 0 0 3px rgba(123, 192, 67, 0.30);
+
+  /* ============================================================
+     MOTION
+     ============================================================ */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   120ms;
+  --duration-base:   160ms;
+  --duration-slow:   200ms;
+  --duration-pulse:  800ms;
+
+  /* ============================================================
+     TIPOGRAFÍA · Escala (ratio ~1.25)
+     ============================================================ */
+  --text-xs:     0.6875rem;  /* 11px — labels, eyebrows */
+  --text-sm:     0.8125rem;  /* 13px — body secundario */
+  --text-base:   0.875rem;   /* 14px — body */
+  --text-md:     1rem;       /* 16px — subtítulos */
+  --text-lg:     1.125rem;   /* 18px — h2 sección */
+  --text-xl:     1.25rem;    /* 20px */
+  --text-2xl:    1.5rem;     /* 24px — h1 topbar */
+  --text-3xl:    1.875rem;   /* 30px — KPI valor */
+  --text-display: 2.25rem;   /* 36px — KPI focal */
+
+  /* ============================================================
+     GRID · Layout ejecutivo
+     ============================================================ */
+  --page-max-width: 1440px;
+  --grid-gap-sm:    0.75rem;
+  --grid-gap-md:    1rem;
+  --grid-gap-lg:    1.5rem;
+  --grid-gap-xl:    2rem;
+
+  /* ============================================================
+     CHARTS · Recharts (chartTheme.js)
+     ============================================================ */
+  --chart-electricity:     var(--resource-electric);
+  --chart-electricity-alt: #D97706;
+  --chart-water:           var(--info-500);
+  --chart-water-alt:       #2563EB;
+  --chart-co2:             var(--resource-co2);
+  --chart-co2-alt:         var(--slate-500);
+  --chart-iot:             var(--resource-iot);
+  --chart-iot-secondary:   var(--brand-400);
+  --chart-ref:             var(--slate-400);
+  --chart-accent:          var(--brand-600);
+  --chart-grid:            rgba(15, 23, 42, 0.06);
+  --chart-grid-dark:       rgba(240, 246, 252, 0.06);
+  --chart-tooltip-bg:      #ffffff;
+  --chart-tooltip-border:  rgba(15, 23, 42, 0.1);
+  --chart-tooltip-text:    var(--slate-800);
+
+  /* ============================================================
+     SHELL · Sidebar + Topbar
+     ============================================================ */
+  --sidebar-width:         260px;
+  --sidebar-collapsed:     64px;
+  --topbar-height:         60px;
+
+  /* ============================================================
+     LEGACY ALIASES — Compatibilidad con Dashboard.js (165 KB)
+     Se mantienen mapeados a v2 hasta Fase F.
+     ============================================================ */
+  /* Mineral palette v1.1 → v2.0 */
+  --negro-bornera:       var(--slate-900);
+  --gris-hormigon-osc:   var(--slate-800);
+  --gris-hormigon:       var(--slate-500);
+  --gris-hormigon-clr:   var(--slate-300);
+  --blanco-gateway:      #FFFFFF;
+  --blanco-gateway-2:    var(--slate-50);
+  --cobre-vivo:          var(--brand-500);   /* brand-rule ahora verde */
+  --cobre-oxido:         var(--brand-600);
+  --acero-medidor:       var(--info-500);
+  --acero-medidor-clr:   #93C5FD;
+  --verde-musgo:         var(--brand-600);
+  --verde-musgo-osc:     var(--brand-700);
+  --ambar-uplink:        var(--warning-500); /* UplinkPulse: ámbar #F59E0B */
+  --verde-led-link:      var(--success-500);
+  --rojo-falla:          var(--danger-500);
+  --verde-accion:        var(--brand-500);
+  --verde-accion-hover:  var(--brand-600);
+  --verde-accion-osc:    var(--brand-700);
+
+  /* Motion legacy */
+  --eco-transition:      var(--duration-fast) var(--ease-in-out);
+  --eco-ease-in:         var(--ease-out);
+  --eco-ease-out:        var(--ease-out);
+  --eco-ease-spring:     var(--ease-spring);
+  --eco-duration-micro:  var(--duration-fast);
+  --eco-duration-modal:  var(--duration-base);
+  --eco-duration-page:   var(--duration-slow);
+  --eco-duration-pulse:  var(--duration-pulse);
+
+  /* Fonts legacy */
+  --eco-font:            var(--font-sans);
+  --eco-font-mono:       var(--font-mono);
+  --eco-font-display:    var(--font-sans);     /* Plex Condensed eliminado en v2 */
+  --eco-font-legacy:     var(--font-sans);
+
+  /* Brand legacy */
+  --eco-green:           var(--brand-500);
+  --eco-green-dark:      var(--brand-600);
+  --eco-green-light:     var(--brand-300);
+  --eco-gray:            var(--slate-500);
+  --eco-gray-dark:       var(--slate-600);
+  --eco-water:           var(--info-500);
+  --eco-electric:        var(--warning-500);
+  --eco-iot:             var(--brand-500);
+  --eco-iot-dark:        var(--brand-700);
+  --eco-co2:             var(--slate-600);
+  --eco-co2-light:       var(--slate-400);
+  --eco-accent:          var(--brand-500);
+  --eco-accent-dark:     var(--brand-600);
+  --eco-accent-2:        var(--brand-400);
+  --eco-accent-muted:    var(--brand-50);
+  --eco-accent-glow:     transparent;
+  --eco-green-glow:      transparent;
+
+  /* Surfaces & text legacy */
+  --eco-bg:              var(--surface-page);
+  --eco-surface:         var(--surface-card);
+  --eco-surface-elevated: var(--surface-raised);
+  --eco-surface-muted:   var(--surface-sunken);
+  --eco-text:            var(--text-primary);
+  --eco-text-muted:      var(--text-secondary);
+  --eco-border:          var(--border-subtle);
+  --eco-border-strong:   var(--border-default);
+
+  /* States legacy */
+  --eco-success:         var(--signal-ok);
+  --eco-warning:         var(--signal-warn);
+  --eco-danger:          var(--signal-critical);
+  --eco-info:            var(--signal-info);
+
+  /* Spacing scale */
+  --eco-space-1: 0.25rem;
+  --eco-space-2: 0.5rem;
+  --eco-space-3: 0.75rem;
+  --eco-space-4: 1rem;
+  --eco-space-5: 1.25rem;
+  --eco-space-6: 1.5rem;
+  --eco-space-7: 2rem;
+  --eco-space-8: 2.5rem;
+
+  /* Radii legacy */
+  --eco-radius-sm: var(--radius-md);
+  --eco-radius-md: var(--radius-lg);
+  --eco-radius-lg: var(--radius-xl);
+  --eco-radius-xl: var(--radius-2xl);
+
+  /* Shadows legacy (más sutiles que v1.1) */
+  --eco-shadow-sm: var(--shadow-xs);
+  --eco-shadow-md: var(--shadow-sm);
+  --eco-shadow-lg: var(--shadow-md);
+  --eco-shadow-card-hover: var(--shadow-sm);
+  --eco-shadow-focus: var(--shadow-focus-brand);
+  --eco-shadow-glow: none;
+
+  /* Panel legacy */
+  --eco-panel-bg:        var(--surface-card);
+  --eco-panel-border:    var(--border-subtle);
+  --eco-panel-header-bg: var(--surface-sunken);
+  --eco-grid-line:       var(--border-subtle);
+
+  /* Glassmorphism (login solo) */
+  --eco-glass-bg:        rgba(255, 255, 255, 0.72);
+  --eco-glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --eco-glass-border:    var(--border-subtle);
+  --eco-glass-blur:      12px;
+
+  /* Sidebar shell legacy → slate-900 dark elegante */
+  --eco-sidebar-bg:           var(--slate-900);
+  --eco-sidebar-border:       rgba(255, 255, 255, 0.06);
+  --eco-sidebar-text:         var(--slate-300);
+  --eco-sidebar-text-active:  var(--slate-50);
+  --eco-sidebar-width:        var(--sidebar-width);
+  --eco-sidebar-collapsed:    var(--sidebar-collapsed);
+  --eco-topbar-height:        var(--topbar-height);
+  --eco-gradient-brand:       var(--brand-500);
+  --eco-gradient-surface:     var(--surface-card);
+  --eco-gradient-data:        var(--info-500);
+
+  /* Brand aliases ecovista-* / color-* (index.css) */
+  --ecovista-green:      var(--brand-500);
+  --ecovista-green-dark: var(--brand-600);
+  --ecovista-green-light: var(--brand-300);
+  --ecovista-gray:       var(--slate-500);
+  --ecovista-gray-dark:  var(--slate-600);
+  --ecovista-gray-darker: var(--slate-700);
+  --color-primary:       var(--brand-500);
+  --color-primary-dark:  var(--brand-600);
+  --color-secondary:     var(--slate-500);
+  --color-accent:        var(--info-500);
+  --color-accent-dark:   var(--info-600);
+  --color-accent-blue:   var(--info-500);
+}
+
+html.dark-mode {
+  /* ============================================================
+     SEMÁNTICOS · Dark mode (paleta propia, no inversión)
+     ============================================================ */
+  --surface-page:        #0B1117;
+  --surface-card:        #111827;
+  --surface-raised:      #1B2330;
+  --surface-sunken:      #0A0F16;
+  --surface-instrument:  #0A0F16;
+  --surface-overlay:     rgba(0, 0, 0, 0.64);
+  --surface-base:        #0B1117;
+
+  --text-primary:        #F1F5F9;
+  --text-secondary:      #94A3B8;
+  --text-tertiary:       #64748B;
+  --text-muted:          #64748B;
+  --text-on-brand:       #0B1117;
+
+  --border-subtle:       #1E2937;
+  --border-default:      #2A3645;
+  --border-strong:       #3A4655;
+  --border-focus:        #84D14A;
+  --border-soft:         #1E2937;
+  --border-standard:     #1E2937;
+  --border-emphasis:     #2A3645;
+
+  --accent:              #84D14A;
+  --accent-hover:        #99D047;
+  --accent-pressed:      #ADDB5E;
+  --accent-muted:        rgba(132, 209, 74, 0.12);
+
+  --signal-ok:           #34D399;
+  --signal-warn:         #FBBF24;
+  --signal-critical:     #F87171;
+  --signal-info:         #60A5FA;
+  --signal-fresh:        #FBBF24;
+  --signal-stale:        #64748B;
+
+  --resource-electric:   #FBBF24;
+  --resource-water:      #60A5FA;
+  --resource-co2:        #94A3B8;
+  --resource-iot:        #84D14A;
+
+  --chart-electricity:     var(--resource-electric);
+  --chart-electricity-alt: #F59E0B;
+  --chart-water:           var(--resource-water);
+  --chart-water-alt:       #3B82F6;
+  --chart-co2:             var(--resource-co2);
+  --chart-co2-alt:         #64748B;
+  --chart-iot:             var(--resource-iot);
+  --chart-iot-secondary:   #99D047;
+  --chart-ref:             #64748B;
+  --chart-accent:          #84D14A;
+  --chart-grid:            rgba(240, 246, 252, 0.06);
+  --chart-grid-dark:       rgba(240, 246, 252, 0.06);
+  --chart-tooltip-bg:      #161b22;
+  --chart-tooltip-border:  rgba(240, 246, 252, 0.1);
+  --chart-tooltip-text:    #e6edf3;
+
+  /* Mineral aliases (dark) */
+  --negro-bornera:       #0B1117;
+  --gris-hormigon-osc:   #0F172A;
+  --gris-hormigon:       #94A3B8;
+  --gris-hormigon-clr:   #475569;
+  --blanco-gateway:      #F1F5F9;
+  --blanco-gateway-2:    #0B1117;
+  --cobre-vivo:          #84D14A;
+  --cobre-oxido:         #99D047;
+  --acero-medidor:       #60A5FA;
+  --acero-medidor-clr:   #93C5FD;
+  --verde-musgo:         #34D399;
+  --verde-musgo-osc:     #16A34A;
+  --ambar-uplink:        #FBBF24;
+  --verde-led-link:      #34D399;
+  --rojo-falla:          #F87171;
+  --verde-accion:        #84D14A;
+  --verde-accion-hover:  #99D047;
+  --verde-accion-osc:    #ADDB5E;
+
+  /* Legacy eco-* */
+  --eco-bg:              var(--surface-page);
+  --eco-surface:         var(--surface-card);
+  --eco-surface-elevated: var(--surface-raised);
+  --eco-surface-muted:   var(--surface-sunken);
+  --eco-text:            var(--text-primary);
+  --eco-text-muted:      var(--text-secondary);
+  --eco-border:          var(--border-subtle);
+  --eco-border-strong:   var(--border-default);
+  --eco-accent:          #84D14A;
+  --eco-accent-dark:     #99D047;
+  --eco-accent-muted:    rgba(132, 209, 74, 0.16);
+  --eco-accent-glow:     transparent;
+  --eco-green-glow:      transparent;
+  --eco-success:         var(--signal-ok);
+  --eco-warning:         var(--signal-warn);
+  --eco-danger:          var(--signal-critical);
+  --eco-info:            var(--signal-info);
+  --eco-shadow-sm:       0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --eco-shadow-md:       0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --eco-shadow-lg:       0 10px 15px -3px rgba(0, 0, 0, 0.55);
+  --eco-shadow-card-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --eco-shadow-focus:    0 0 0 3px rgba(132, 209, 74, 0.32);
+  --eco-shadow-glow:     none;
+  --eco-panel-bg:        var(--surface-card);
+  --eco-panel-border:    var(--border-subtle);
+  --eco-panel-header-bg: var(--surface-sunken);
+  --eco-grid-line:       var(--border-subtle);
+  --eco-glass-bg:        rgba(17, 24, 39, 0.72);
+  --eco-glass-bg-strong: rgba(17, 24, 39, 0.86);
+  --eco-glass-border:    var(--border-default);
+  --eco-sidebar-bg:      #0A0F16;
+  --eco-sidebar-border:  rgba(255, 255, 255, 0.06);
+  --eco-sidebar-text:    var(--slate-300);
+  --eco-sidebar-text-active: var(--slate-50);
+}
+
+html.dark-mode body {
+  background-color: var(--eco-bg);
+}
+
+/* —— Sidebar · sala técnica (Fase D) —— */
+.dashboard-sidebar {
+  background: var(--eco-sidebar-bg) !important;
+  border-right: 1px solid var(--eco-sidebar-border);
+  box-shadow: none;
+  width: var(--eco-sidebar-width);
+  transition: width var(--eco-transition);
+}
+
+.dashboard-container.sidebar-collapsed .dashboard-sidebar {
+  width: var(--eco-sidebar-collapsed);
+}
+
+.sidebar-nav-group-label {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: var(--eco-space-4) var(--eco-space-4) var(--eco-space-2);
+  margin: 0;
+}
+
+.nav-item {
+  border-radius: var(--radius-card, 8px) !important;
+  position: relative;
+  overflow: visible;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: var(--brand-500);
+  border-radius: 0 3px 3px 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.nav-item.active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.nav-item:hover {
+  background: transparent !important;
+  transform: none;
+  color: var(--eco-sidebar-text-active) !important;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: none;
+  color: var(--eco-sidebar-text-active) !important;
+}
+
+.nav-item.active svg {
+  color: var(--eco-sidebar-text-active) !important;
+}
+
+/* —— Topbar · ejecutivo SaaS (Fase 3) —— */
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eco-space-4);
+  min-height: var(--eco-topbar-height);
+  padding: var(--eco-space-4) var(--eco-space-6);
+  margin: calc(-1 * var(--eco-space-4)) calc(-1 * var(--eco-space-6)) var(--eco-space-6);
+  background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+html.dark-mode .app-topbar {
+  background: var(--surface-raised);
+}
+
+.app-topbar-eyebrow {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.app-topbar-cobre-rule {
+  width: 24px;
+  height: 1px;
+  border: none;
+  background: var(--cobre-vivo);
+  margin: var(--eco-space-2) 0;
+}
+
+.app-topbar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.app-topbar-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin: 0.15rem 0 0;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.app-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--eco-space-2);
+}
+
+.topbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-button, 6px);
+  background: var(--surface-instrument);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--eco-transition), background var(--eco-transition);
+  position: relative;
+}
+
+.topbar-icon-btn:hover {
+  background: var(--surface-instrument);
+  border-color: var(--border-emphasis);
+  transform: none;
+  box-shadow: none;
+}
+
+html.dark-mode .topbar-icon-btn:hover {
+  box-shadow: none;
+}
+
+.topbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  background: var(--eco-danger);
+  color: #fff;
+  border-radius: 999px;
+  border: 2px solid var(--eco-surface);
+}
+
+/* —— Tarjetas de sección (panel, informes, analytics) —— */
+.section-card {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-lg);
+  padding: var(--eco-space-6);
+  box-shadow: var(--eco-shadow-sm);
+  transition: box-shadow var(--eco-transition), border-color var(--eco-transition), transform var(--eco-transition);
+}
+
+.section-card:hover {
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+  transform: none;
+}
+
+.section-card h2,
+.section-card h3 {
+  color: var(--eco-text);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* —— Encabezados de página —— */
+.dashboard-header,
+.reports-header,
+.resident-dashboard-header,
+.sustainability-header,
+.config-page-header {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--eco-border);
+}
+
+.dashboard-header h1,
+.reports-header h1,
+.resident-dashboard-header h1,
+.sustainability-header h1,
+.config-page-header h1,
+.profile-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--eco-text);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+}
+
+.dashboard-header p,
+.reports-header p,
+.resident-dashboard-header p,
+.sustainability-header p,
+.profile-subtitle {
+  color: var(--eco-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.reports-header::before {
+  opacity: 0.35;
+}
+
+/* —— Sidebar (legacy duplicate — mineral Fase D) —— */
+.dashboard-sidebar {
+  background: var(--eco-sidebar-bg) !important;
+  border-right: 1px solid var(--eco-sidebar-border);
+  box-shadow: none;
+}
+
+.nav-item:hover {
+  background: transparent !important;
+  transform: none;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: none;
+}
+
+/* —— Tarjetas de consumo —— */
+.consumption-card {
+  border: 1px solid var(--eco-border) !important;
+  border-radius: var(--eco-radius-lg) !important;
+  box-shadow: var(--eco-shadow-sm) !important;
+  backdrop-filter: blur(8px);
+}
+
+.consumption-card:hover {
+  box-shadow: var(--eco-shadow-sm) !important;
+  transform: none;
+  border-color: var(--border-emphasis) !important;
+}
+
+.consumption-card.electricity {
+  background: var(--surface-card) !important;
+  border-left: 3px solid var(--resource-electric) !important;
+}
+
+.consumption-card.water {
+  background: var(--surface-card) !important;
+  border-left: 3px solid var(--resource-water) !important;
+}
+
+html.dark-mode .consumption-card.electricity,
+html.dark-mode .consumption-card.water {
+  background: var(--surface-raised) !important;
+}
+
+/* —— Botones y filtros —— */
+.filter-button,
+.date-preset-btn,
+.btn-apply-range,
+.back-nav-btn {
+  border-radius: var(--eco-radius-sm);
+  transition: border-color var(--eco-transition), color var(--eco-transition), background var(--eco-transition);
+}
+
+.panel-trend-tab-bar button {
+  border-radius: var(--eco-radius-sm);
+  font-weight: 500;
+  transition: background var(--eco-transition), color var(--eco-transition), border-color var(--eco-transition);
+}
+
+.apply-filters,
+.filter-button.active,
+.date-preset-btn:hover,
+.btn-export-executive,
+.panel-trend-tab-bar button.active {
+  background: var(--brand-500) !important;
+  border-color: var(--brand-600) !important;
+  color: var(--text-on-brand) !important;
+  box-shadow: none !important;
+}
+
+.filter-button:hover,
+.date-preset-btn:hover,
+.back-nav-btn:hover {
+  border-color: var(--border-emphasis) !important;
+  color: var(--text-primary) !important;
+}
+
+.panel-trend-tab-bar button:hover:not(.active) {
+  background: var(--surface-instrument);
+  border-color: var(--border-standard);
+}
+
+/* —— Tablas —— */
+.readings-table,
+.benchmark-table,
+.heatmap-table-wrap {
+  border-radius: var(--eco-radius-md);
+  border: 1px solid var(--eco-border);
+  overflow: hidden;
+}
+
+.readings-table thead th {
+  background: var(--eco-surface-muted);
+  color: var(--eco-text);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.readings-table tbody tr:hover td {
+  background: var(--surface-instrument);
+}
+
+.readings-table tbody tr:nth-child(even) td {
+  background: rgba(15, 23, 42, 0.02);
+}
+
+html.dark-mode .readings-table tbody tr:nth-child(even) td {
+  background: rgba(240, 246, 252, 0.02);
+}
+
+html.dark-mode .readings-table thead th {
+  background: var(--eco-surface-elevated);
+}
+
+/* —— Perfil y configuración —— */
+.profile-card,
+.config-card,
+.goal-card,
+.sus-kpi-card {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-lg);
+  box-shadow: var(--eco-shadow-sm);
+  transition: box-shadow var(--eco-transition), transform var(--eco-transition);
+}
+
+.profile-card:hover,
+.config-card:hover {
+  box-shadow: var(--eco-shadow-sm);
+  transform: none;
+}
+
+.goal-card.achieved {
+  border-color: var(--border-emphasis);
+  background: var(--surface-raised);
+}
+
+.config-quick-nav button.active {
+  background: var(--surface-instrument);
+  color: var(--verde-accion);
+  border-color: var(--verde-accion);
+}
+
+/* —— Estados carga / error —— */
+.loading {
+  color: var(--eco-text-muted);
+  font-weight: 500;
+}
+
+.loading::after {
+  border-color: var(--eco-border);
+  border-top-color: var(--verde-accion);
+}
+
+.error {
+  border-radius: var(--eco-radius-lg);
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  background: linear-gradient(135deg, rgba(255, 245, 245, 0.95) 0%, rgba(255, 229, 229, 0.9) 100%);
+}
+
+html.dark-mode .error {
+  background: linear-gradient(135deg, rgba(60, 30, 30, 0.6) 0%, rgba(45, 25, 25, 0.8) 100%);
+  border-color: rgba(255, 107, 107, 0.4);
+}
+
+/* —— Insights y alertas —— */
+.insight-callout {
+  border-radius: var(--eco-radius-md);
+  border: 1px solid var(--border-standard);
+  border-left: 3px solid var(--cobre-vivo);
+  background: var(--surface-instrument);
+  box-shadow: none;
+}
+
+.alert-strip {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-lg);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--eco-shadow-sm);
+}
+
+.comparison-vs-card {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-md);
+  box-shadow: var(--eco-shadow-sm);
+  transition: border-color var(--eco-transition), box-shadow var(--eco-transition);
+}
+
+.comparison-vs-card:hover {
+  transform: none;
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+}
+
+.comparison-hub-title {
+  font-weight: 700;
+  color: var(--eco-text);
+  letter-spacing: -0.02em;
+}
+
+/* —— Sustentabilidad —— */
+.sus-kpi-card {
+  padding: 1.1rem 1.25rem;
+}
+
+.sus-kpi-card:hover {
+  box-shadow: var(--eco-shadow-md);
+}
+
+.report-totals-compact {
+  border-radius: var(--eco-radius-md);
+  border: 1px solid rgba(157, 184, 56, 0.25);
+}
+
+/* —— Chatbot —— */
+.chatbot-toggle {
+  background: var(--verde-accion);
+  box-shadow: var(--eco-shadow-md);
+}
+
+.chatbot-window {
+  border-radius: var(--eco-radius-lg);
+  border: 1px solid var(--eco-border);
+  box-shadow: var(--eco-shadow-lg);
+}
+
+html.dark-mode .chatbot-window {
+  background: var(--eco-surface);
+}
+
+html.dark-mode .chatbot-messages {
+  background: var(--eco-surface-muted);
+}
+
+html.dark-mode .chatbot-msg.bot {
+  background: var(--eco-surface-elevated);
+  color: var(--eco-text);
+}
+
+/* —— Toasts y modales —— */
+.toast {
+  border-radius: var(--eco-radius-md);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--eco-shadow-md);
+}
+
+html.dark-mode .toast.success {
+  background: rgba(45, 74, 26, 0.92);
+  color: #d4e8b8;
+}
+
+html.dark-mode .toast.error {
+  background: rgba(74, 28, 28, 0.92);
+  color: #f5c6cb;
+}
+
+html.dark-mode .toast.info {
+  background: rgba(26, 61, 74, 0.92);
+  color: #b8dce8;
+}
+
+.confirm-modal {
+  border-radius: var(--eco-radius-xl);
+  border: 1px solid var(--eco-border);
+  box-shadow: var(--eco-shadow-lg);
+}
+
+html.dark-mode .confirm-modal {
+  background: var(--eco-surface);
+  color: var(--eco-text);
+}
+
+html.dark-mode .confirm-content p {
+  color: var(--eco-text-muted);
+}
+
+html.dark-mode .btn-cancel {
+  background: var(--eco-surface-elevated);
+  border-color: var(--eco-border);
+  color: var(--eco-text);
+}
+
+/* —— Área principal del dashboard —— */
+.dashboard-main {
+  background: var(--eco-bg);
+}
+
+.dashboard-content {
+  animation: ecoFadeIn 0.35s ease-out;
+}
+
+@keyframes ecoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* —— Inputs en dashboard (filtros, config) —— */
+.dashboard-main input[type='text'],
+.dashboard-main input[type='email'],
+.dashboard-main input[type='password'],
+.dashboard-main input[type='number'],
+.dashboard-main input[type='date'],
+.dashboard-main select,
+.dashboard-main textarea,
+.sustainability-filters input[type='date'] {
+  border: 1px solid var(--eco-border-strong);
+  border-radius: var(--eco-radius-sm);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--eco-font);
+  transition: border-color var(--eco-transition), box-shadow var(--eco-transition);
+}
+
+.dashboard-main input:focus,
+.dashboard-main select:focus,
+.dashboard-main textarea:focus,
+.sustainability-filters input:focus {
+  outline: none;
+  border-color: var(--acero-medidor);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acero-medidor) 25%, transparent);
+}
+
+html.dark-mode .dashboard-main input,
+html.dark-mode .dashboard-main select,
+html.dark-mode .dashboard-main textarea,
+html.dark-mode .sustainability-filters input {
+  background: var(--eco-surface-elevated);
+  color: var(--eco-text);
+  border-color: var(--eco-border-strong);
+}
+
+/* —— Skeleton loaders —— */
+.eco-skeleton,
+[class*='animate-pulse'].rounded-2xl,
+.space-y-6 .rounded-2xl[class*='bg-'] {
+  background: linear-gradient(
+    90deg,
+    var(--eco-surface-muted) 0%,
+    var(--surface-instrument) 50%,
+    var(--eco-surface-muted) 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: ecoShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ecoShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* —— Grafana panels & KPIs —— */
+.grafana-panel {
+  background: var(--eco-panel-bg);
+  border: 1px solid var(--eco-panel-border);
+  border-radius: var(--eco-radius-lg);
+  box-shadow: var(--eco-shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--eco-transition), border-color var(--eco-transition), transform var(--eco-transition);
+}
+
+.grafana-panel:hover {
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+}
+
+html.dark-mode .grafana-panel:hover {
+  box-shadow: var(--eco-shadow-sm);
+}
+
+.grafana-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eco-space-4);
+  padding: var(--eco-space-4) var(--eco-space-5);
+  background: var(--eco-panel-header-bg);
+  border-bottom: 1px solid var(--eco-panel-border);
+}
+
+.grafana-panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--eco-text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.grafana-panel-subtitle {
+  font-size: 0.8rem;
+  color: var(--eco-text-muted);
+  margin: 0.15rem 0 0;
+  line-height: 1.4;
+}
+
+.grafana-panel-body {
+  padding: var(--eco-space-5);
+}
+
+.kpi-stat {
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-md);
+  padding: var(--eco-space-5) var(--eco-space-6);
+  box-shadow: var(--eco-shadow-sm);
+  transition: transform var(--eco-transition), box-shadow var(--eco-transition), border-color var(--eco-transition);
+}
+
+.kpi-stat:hover {
+  transform: none;
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+}
+
+html.dark-mode .kpi-stat:hover {
+  box-shadow: var(--eco-shadow-sm);
+}
+
+.kpi-stat-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--eco-text);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--eco-text-muted);
+  margin-bottom: var(--eco-space-2);
+}
+
+.kpi-stat-delta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: var(--eco-space-2);
+}
+
+.kpi-stat-delta.positive { color: var(--eco-success); }
+.kpi-stat-delta.negative { color: var(--eco-danger); }
+.kpi-stat-delta.neutral { color: var(--eco-text-muted); }
+
+.kpi-stat.electricity { border-left: 3px solid var(--eco-electric); }
+.kpi-stat.water { border-left: 3px solid var(--eco-water); }
+.kpi-stat.co2 { border-left: 3px solid var(--eco-co2); }
+.kpi-stat.iot { border-left: 3px solid var(--acero-medidor); }
+.kpi-stat.green { border-left: 3px solid var(--verde-musgo); }
+
+.eco-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--eco-space-7) var(--eco-space-5);
+  color: var(--eco-text-muted);
+  min-height: 160px;
+}
+
+.eco-empty-state-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--eco-space-4);
+  opacity: 0.45;
+}
+
+.eco-empty-state-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--eco-text);
+  margin: 0 0 var(--eco-space-2);
+}
+
+.eco-empty-state-desc {
+  font-size: 0.85rem;
+  max-width: 320px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.time-range-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--eco-space-2);
+  padding: var(--eco-space-1);
+  background: var(--eco-surface-muted);
+  border-radius: var(--eco-radius-md);
+  border: 1px solid var(--eco-border);
+}
+
+.time-range-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: var(--eco-font);
+  border: 1px solid transparent;
+  border-radius: var(--eco-radius-sm);
+  background: transparent;
+  color: var(--eco-text-muted);
+  cursor: pointer;
+  transition: background var(--eco-transition), color var(--eco-transition), border-color var(--eco-transition);
+}
+
+.time-range-btn:hover {
+  background: var(--surface-instrument);
+  color: var(--text-secondary);
+}
+
+.time-range-btn.active {
+  background: var(--brand-500);
+  color: var(--text-on-brand);
+  border-color: var(--brand-600);
+  box-shadow: none;
+}
+
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--eco-space-2);
+  font-size: 0.8rem;
+  color: var(--eco-text-muted);
+  margin-bottom: var(--eco-space-3);
+}
+
+.page-breadcrumb a {
+  color: var(--acero-medidor);
+}
+
+.page-breadcrumb a:hover {
+  color: var(--cobre-vivo);
+}
+
+.page-breadcrumb-sep {
+  opacity: 0.5;
+}
+
+.panel-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--eco-space-4);
+  margin-bottom: var(--eco-space-6);
+}
+
+.dashboard-header-actions {
+  margin-top: var(--eco-space-4);
+}
+
+.savings-panel-hint {
+  font-size: 0.82rem;
+  color: var(--eco-text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.savings-co2e {
+  color: var(--eco-co2);
+  font-weight: 500;
+}
+
+.kpi-stat-unit {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--eco-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabular numbers for data-dense UI */
+.readings-table td,
+.gauge-chart-label strong,
+.panel-kpi-row .kpi-stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ecoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-content,
+  .section-card,
+  .consumption-card,
+  .comparison-vs-card,
+  .profile-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .consumption-card:hover,
+  .comparison-vs-card:hover,
+  .profile-card:hover {
+    transform: none !important;
+  }
+  .eco-skeleton,
+  [class*='animate-pulse'].rounded-2xl {
+    animation: none !important;
+  }
+}
+
+/* Topbar coexistence: hide duplicate in-view breadcrumbs */
+.dashboard-content nav.page-breadcrumb {
+  display: none;
+}
+
+/* Polished view shells */
+.dashboard-content .profile-card,
+.dashboard-content .settings-panel,
+.dashboard-content .system-card {
+  border-radius: var(--eco-radius-lg);
+  border: 1px solid var(--eco-border);
+  box-shadow: var(--eco-shadow-sm);
+  transition: box-shadow var(--eco-transition), transform 0.2s var(--eco-ease-out);
+}
+
+.dashboard-content .profile-card:hover,
+.dashboard-content .settings-panel:hover {
+  box-shadow: var(--eco-shadow-md);
+}
+
+.dashboard-content .general-settings-section,
+.dashboard-content .reports-header {
+  animation: ecoFadeUp 0.45s var(--eco-ease-out) both;
+}
+
+.dashboard-content .readings-table th {
+  background: var(--eco-surface-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard-content .btn-save-changes,
+.dashboard-content .save-button,
+.dashboard-content .btn-green {
+  border-radius: var(--eco-radius-md);
+  transition: transform 0.15s ease, box-shadow var(--eco-transition);
+}
+
+.dashboard-content .btn-save-changes:hover,
+.dashboard-content .save-button:hover,
+.dashboard-content .btn-green:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--verde-accion-hover);
+  background: var(--verde-accion-hover);
+}

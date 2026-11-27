@@ -1,0 +1,23 @@
+.composition-ring.section-card {
+  margin: 1.5rem 0;
+}
+
+.composition-ring h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem 0;
+}
+
+.composition-ring-hint {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin: 0 0 0.5rem 0;
+  max-width: 560px;
+}
+
+.dark-mode .composition-ring-hint {
+  color: #9d9a94;
+}
+
+.composition-ring-h {
+  min-height: 280px;
+}

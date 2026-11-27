@@ -1,0 +1,102 @@
+.user-menu {
+  position: relative;
+  margin-left: 0.25rem;
+}
+
+.user-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  color: var(--ev-text-primary);
+}
+
+.user-menu-trigger:hover,
+.user-menu-trigger[aria-expanded='true'] {
+  background: var(--ev-surface-hover, rgba(0, 0, 0, 0.05));
+  border-color: var(--ev-border);
+}
+
+.user-menu-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  background: var(--ev-surface, #fff);
+  border: 1px solid var(--ev-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  padding: 0.35rem;
+  z-index: 1000;
+  animation: user-menu-in 0.15s ease;
+}
+
+.user-menu-header {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--ev-border);
+  margin-bottom: 0.25rem;
+}
+
+.user-menu-header strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.user-menu-header span {
+  font-size: 0.75rem;
+  color: var(--ev-text-muted);
+}
+
+.user-menu-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--ev-text-primary);
+  text-align: left;
+}
+
+.user-menu-dropdown button:hover {
+  background: var(--ev-surface-hover);
+}
+
+.user-menu-dropdown hr {
+  border: none;
+  border-top: 1px solid var(--ev-border);
+  margin: 0.35rem 0;
+}
+
+.user-menu-logout {
+  color: var(--ev-danger, #dc3545) !important;
+}
+
+@keyframes user-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .user-menu-name {
+    display: none;
+  }
+}

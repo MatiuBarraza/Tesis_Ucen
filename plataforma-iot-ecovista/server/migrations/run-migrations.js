@@ -1,102 +1,70 @@
-/**
- * Script para ejecutar migraciones de base de datos
- */
 const fs = require('fs');
 const path = require('path');
-const { query, pool } = require('../database');
+const { query } = require('../database');
 const logger = require('../utils/logger');
 
-const migrationsDir = path.join(__dirname);
+const MIGRATIONS_DIR = __dirname;
 
-async function runMigrations() {
-  try {
-    logger.info('Iniciando migraciones de base de datos...');
-
-    // Crear tabla de control de migraciones
-    await query(`
+async function ensureMigrationsTable() {
+  await query(`
       CREATE TABLE IF NOT EXISTS schema_migrations (
         id SERIAL PRIMARY KEY,
         filename VARCHAR(255) UNIQUE NOT NULL,
         executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
+}
 
-    // Obtener migraciones ejecutadas
-    const executedMigrations = await query(
-      'SELECT filename FROM schema_migrations ORDER BY id'
-    );
-    const executedFilenames = executedMigrations.rows.map(row => row.filename);
+async function getExecutedMigrations() {
+  const result = await query('SELECT filename FROM schema_migrations ORDER BY id');
+  return new Set(result.rows.map((row) => row.filename));
+}
 
-    // Leer archivos de migración
-    const migrationFiles = fs.readdirSync(migrationsDir)
-      .filter(file => file.endsWith('.sql'))
-      .sort();
+function getMigrationFiles() {
+  return fs
+    .readdirSync(MIGRATIONS_DIR)
+    .filter((file) => file.endsWith('.sql'))
+    .sort();
+}
 
-    let executedCount = 0;
+async function runMigrations() {
+  logger.info('Iniciando migraciones de base de datos...');
 
-    for (const file of migrationFiles) {
-      if (executedFilenames.includes(file)) {
-        logger.info(`⏭️  Migración ya ejecutada: ${file}`);
-        continue;
-      }
+  await ensureMigrationsTable();
+  const executed = await getExecutedMigrations();
+  const files = getMigrationFiles();
+  let applied = 0;
 
-      logger.info(`🔄 Ejecutando migración: ${file}`);
-
-      const migrationPath = path.join(migrationsDir, file);
-      const migrationSQL = fs.readFileSync(migrationPath, 'utf8');
-
-      // Ejecutar migración en una transacción
-      const client = await pool.connect();
-      try {
-        await client.query('BEGIN');
-        
-        // Ejecutar SQL de la migración
-        await client.query(migrationSQL);
-        
-        // Registrar migración ejecutada
-        await client.query(
-          'INSERT INTO schema_migrations (filename) VALUES ($1)',
-          [file]
-        );
-        
-        await client.query('COMMIT');
-        logger.info(`✅ Migración completada: ${file}`);
-        executedCount++;
-      } catch (error) {
-        await client.query('ROLLBACK');
-        logger.error(`❌ Error en migración ${file}:`, error);
-        throw error;
-      } finally {
-        client.release();
-      }
+  for (const filename of files) {
+    if (executed.has(filename)) {
+      logger.info(`⏭️  Migración ya ejecutada: ${filename}`);
+      continue;
     }
 
-    if (executedCount === 0) {
-      logger.info('✅ Todas las migraciones ya están ejecutadas');
-    } else {
-      logger.info(`✅ ${executedCount} migración(es) ejecutada(s) exitosamente`);
-    }
+    const filePath = path.join(MIGRATIONS_DIR, filename);
+    const sql = fs.readFileSync(filePath, 'utf8');
 
-  } catch (error) {
-    logger.error('❌ Error al ejecutar migraciones:', error);
-    // Solo cerrar el pool si se ejecuta como script independiente
-    if (require.main === module) {
-      await pool.end();
-      process.exit(1);
-    } else {
-      throw error;
-    }
+    logger.info(`🔄 Ejecutando migración: ${filename}`);
+    await query(sql);
+    await query('INSERT INTO schema_migrations (filename) VALUES ($1)', [filename]);
+    logger.info(`✅ Migración aplicada: ${filename}`);
+    applied += 1;
   }
-  
-  // Solo cerrar el pool si se ejecuta como script independiente
-  if (require.main === module) {
-    await pool.end();
+
+  if (applied === 0) {
+    logger.info('✅ Todas las migraciones ya están ejecutadas');
+  } else {
+    logger.info(`✅ ${applied} migración(es) aplicada(s)`);
   }
 }
 
-// Ejecutar si se llama directamente
 if (require.main === module) {
-  runMigrations();
+  runMigrations()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      logger.error('❌ Error al ejecutar migraciones:', error.message);
+      process.exit(1);
+    });
 }
 
 module.exports = { runMigrations };

@@ -1,0 +1,234 @@
+.eco-feature-view {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.eco-feature-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.eco-feature-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.eco-feature-header p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.eco-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.eco-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.eco-equiv-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.eco-equiv-card {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  background: var(--ev-card-bg, rgba(255, 255, 255, 0.6));
+}
+
+.eco-equiv-card strong {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.eco-sensor-card {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  background: var(--ev-card-bg, rgba(255, 255, 255, 0.6));
+}
+
+.eco-sensor-card.offline {
+  border-color: #e74c3c55;
+}
+
+.eco-sensor-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.eco-sensor-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.eco-sensor-meta span {
+  opacity: 0.75;
+}
+
+.eco-online-badge {
+  /* legacy — prefer UplinkAgeChip */
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--eco-font-mono);
+  border: 1px solid var(--border-standard);
+}
+
+.eco-online-badge.online {
+  background: var(--surface-instrument);
+  color: var(--text-secondary);
+}
+
+.eco-online-badge.offline {
+  background: var(--surface-instrument);
+  color: var(--text-muted);
+}
+
+.eco-anomaly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eco-anomaly-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ev-border, #e0e0e0);
+  font-size: 0.9rem;
+}
+
+.eco-simulator-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.eco-simulator-controls input[type='range'] {
+  flex: 1;
+  min-width: 200px;
+}
+
+.eco-notif-page-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eco-notif-page-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--ev-border, #e0e0e0);
+}
+
+.eco-notif-page-item.unread {
+  background: color-mix(in srgb, var(--ambar-uplink) 8%, var(--surface-raised));
+}
+
+.eco-notif-severity {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.eco-notif-severity.critical { background: #e74c3c33; color: #c0392b; }
+.eco-notif-severity.warning { background: #f39c1233; color: #d68910; }
+.eco-notif-severity.info { background: #3498db33; color: #2980b9; }
+
+.eco-export-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.eco-btn-secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.eco-btn-primary {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-button, 6px);
+  border: 1px solid var(--verde-accion-hover);
+  background: var(--verde-accion);
+  color: var(--blanco-gateway);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eco-btn-primary:hover:not(:disabled) {
+  background: var(--verde-accion-hover);
+}
+
+.eco-btn-primary:disabled,
+.eco-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sustainability-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.sustainability-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.sustainability-filters select {
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  min-width: 120px;
+}
+
+/* Profile — Fase 1 kit v2 */
+.profile-grid {
+  align-items: start;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: none;
+}

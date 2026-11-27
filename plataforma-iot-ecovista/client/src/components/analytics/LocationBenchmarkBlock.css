@@ -1,0 +1,56 @@
+.benchmark-block.section-card {
+  margin: 1.5rem 0;
+}
+
+.benchmark-block h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.benchmark-sub {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0 0 1rem 0;
+}
+
+.benchmark-block.loading {
+  padding: 1.5rem;
+  color: #6c757d;
+}
+
+.benchmark-table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  border: 1px solid #e9ecef;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.dark-mode .benchmark-table th,
+.dark-mode .benchmark-table td {
+  border-color: #3d3d42;
+  color: #d4d2cd;
+}
+
+.benchmark-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+.dark-mode .benchmark-table th {
+  background: #1e1e1e;
+}
+
+.benchmark-chart-h {
+  min-height: 220px;
+}

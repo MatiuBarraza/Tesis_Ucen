@@ -1,0 +1,31 @@
+.insight-callout-panel {
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #9db838;
+}
+
+.insight-callout-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.insight-callout-summary {
+  margin: 0 0 0.75rem;
+  color: #73716d;
+}
+
+.insight-callout-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.insight-callout-list li {
+  margin-bottom: 0.35rem;
+}
+
+.insight-callout-panel .up {
+  color: #c0392b;
+}
+
+.insight-callout-panel .down {
+  color: #6b8a1f;
+}

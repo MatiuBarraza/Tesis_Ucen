@@ -1,0 +1,198 @@
+/**
+ * Panel ejecutivo — layout y polish Fase 4
+ */
+
+.panel-kpi-grid {
+  margin-bottom: 0.25rem;
+}
+
+.panel-exec-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.panel-kpi-focal-wrap {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+
+.panel-kpi-focal-wrap > .ev-kpi,
+.panel-kpi-grid .ev-tooltip-wrap > .ev-kpi {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.panel-kpi-grid .ev-tooltip-wrap {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+
+.panel-kpi-grid .ev-kpi {
+  transition: border-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.panel-kpi-grid .ev-kpi:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-exec-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap-lg, 1.5rem);
+}
+
+.panel-exec-section--charts {
+  margin-top: 0.25rem;
+}
+
+.panel-exec-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--grid-gap-lg, 1.5rem);
+  align-items: start;
+  margin-bottom: var(--grid-gap-lg, 1.5rem);
+}
+
+.panel-exec-charts-focal {
+  min-height: 380px;
+}
+
+.panel-exec-charts-focal .chart-container,
+.panel-exec-charts-focal .recharts-responsive-container {
+  min-height: 360px !important;
+}
+
+.panel-exec-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-activity-feed,
+.panel-executive-summary {
+  border: 1px solid var(--border-subtle);
+}
+
+.panel-activity-empty {
+  padding: 1rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.panel-exec-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.panel-exec-summary-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted, #f8fafc);
+  border: 1px solid var(--border-subtle);
+}
+
+.panel-exec-summary-item--critical {
+  border-color: rgba(220, 53, 69, 0.35);
+  background: rgba(220, 53, 69, 0.06);
+}
+
+.panel-exec-summary-item--focal .panel-exec-summary-value {
+  font-size: 1.25rem;
+  color: var(--brand-600, #7bb043);
+}
+
+.panel-exec-summary-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel-exec-summary-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .panel-exec-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Consumption cards — cards ejecutivas */
+.panel-exec-section .consumption-cards {
+  gap: var(--grid-gap-md, 1rem);
+}
+
+.panel-exec-section .consumption-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.panel-exec-section .consumption-card:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-exec-section .consumption-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-exec-section .consumption-card .card-header h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.panel-exec-section .consumption-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.panel-exec-section .consumption-card.electricity .consumption-card-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--resource-electric);
+}
+
+.panel-exec-section .consumption-card.water .consumption-card-icon {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--resource-water);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-kpi-grid .ev-kpi:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .panel-kpi-grid .ev-kpi:hover {
+    transform: none;
+  }
+}

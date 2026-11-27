@@ -1,40 +1,82 @@
-import React, { useState, useEffect } from 'react';
-import Login from './Login';
-import Dashboard from './Dashboard';
+import React, { Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ToastProvider } from './context/ToastContext';
+import { ConfirmProvider } from './context/ConfirmContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { RealtimeProvider } from './context/RealtimeContext';
+import ErrorBoundary from './components/ui/ErrorBoundary';
+import DashboardSkeleton from './components/ui/DashboardSkeleton';
+import Toast from './components/ui/Toast';
+import ConfirmDialog from './components/ui/ConfirmDialog';
+import { useAuth } from './hooks/useAuth';
+import ProtectedLayout from './layouts/ProtectedLayout';
+import { appRouteChildren } from './routes/appRoutes';
+import './components/analytics/GrafanaPanel.css';
 
-function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [user, setUser] = useState(null);
+const Login = React.lazy(() => import('./Login'));
 
-  useEffect(() => {
-    // Verificar si hay token guardado
-    const token = localStorage.getItem('token');
-    const savedUser = localStorage.getItem('user');
-    
-    if (token && savedUser) {
-      setUser(JSON.parse(savedUser));
-      setIsAuthenticated(true);
-    }
-  }, []);
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
-  const handleLogin = (userData, token) => {
-    setUser(userData);
-    setIsAuthenticated(true);
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    setIsAuthenticated(false);
-  };
+function AppRoutes() {
+  const { isAuthenticated, user, handleLogin, handleLogout, refreshUser } = useAuth();
 
   if (!isAuthenticated) {
-    return <Login onLogin={handleLogin} />;
+    return (
+      <Routes>
+        <Route path="/reset-password" element={<Login onLogin={handleLogin} />} />
+        <Route path="*" element={<Login onLogin={handleLogin} />} />
+      </Routes>
+    );
   }
 
-  return <Dashboard user={user} onLogout={handleLogout} />;
+  return (
+    <RealtimeProvider>
+      <Routes>
+        <Route path="/" element={<Navigate to="/panel" replace />} />
+        <Route
+          element={
+            <ProtectedLayout user={user} onLogout={handleLogout} refreshUser={refreshUser} />
+          }
+        >
+          {appRouteChildren.map((route) => (
+            <Route key={route.path || 'index'} {...route} />
+          ))}
+        </Route>
+        <Route path="*" element={<Navigate to="/panel" replace />} />
+      </Routes>
+    </RealtimeProvider>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <ConfirmProvider>
+            <ThemeProvider>
+              <ErrorBoundary>
+                <Toast />
+                <ConfirmDialog />
+                <Suspense fallback={<DashboardSkeleton />}>
+                  <AppRoutes />
+                </Suspense>
+              </ErrorBoundary>
+            </ThemeProvider>
+          </ConfirmProvider>
+        </ToastProvider>
+      </QueryClientProvider>
+    </BrowserRouter>
+  );
 }
 
 export default App;
-

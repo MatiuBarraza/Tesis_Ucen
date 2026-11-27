@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tesis_Ucen-VC3-SEG/plataforma-iot-ecovista/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint --if-present
+
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tesis_Ucen-VC3-SEG/plataforma-iot-ecovista/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint --if-present
+
+  docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tesis_Ucen-VC3-SEG/plataforma-iot-ecovista
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

@@ -1,0 +1,8 @@
+/** EcoVista legacy CSS — split from Dashboard.css (solo reglas vivas) */
+
+@import './shell.css';
+@import './panel.css';
+@import './users-admin.css';
+@import './config.css';
+@import './recommendations.css';
+@import './misc.css';

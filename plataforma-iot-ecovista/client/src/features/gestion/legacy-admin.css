@@ -1,0 +1,300 @@
+/**
+ * Fase 5 — Admin legacy (Informes, Perfil, Config, Usuarios)
+ * Alinea secciones admin legacy con tokens v2 sin romper markup existente.
+ */
+
+.exec-admin-page {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+.exec-admin-page .general-settings-section,
+.exec-admin-page .system-section,
+.exec-admin-page .profile-section {
+  padding: 0;
+}
+
+/* Cards de configuración y perfil */
+.exec-admin-page .settings-panel,
+.exec-admin-page .profile-card,
+.exec-admin-page .system-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.exec-admin-page .settings-panel h2,
+.exec-admin-page .profile-card h2,
+.exec-admin-page .system-card .card-header h2,
+.exec-admin-page .general-settings-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+}
+
+.exec-admin-page .form-hint,
+.exec-admin-page .security-subtitle,
+.exec-admin-page .security-text {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Inputs legacy → look v2 */
+.exec-admin-page .form-group label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.exec-admin-page .form-group input:not([type='checkbox']):not([type='radio']),
+.exec-admin-page .form-group select,
+.exec-admin-page .form-input,
+.exec-admin-page .date-input,
+.exec-admin-page .period-select,
+.exec-admin-page .table-search-input,
+.exec-admin-page .table-filter-select,
+.exec-admin-page .users-search-input,
+.exec-admin-page .users-filter-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-fast) var(--ease-in-out);
+}
+
+.exec-admin-page .form-group input:focus,
+.exec-admin-page .form-group select:focus,
+.exec-admin-page .date-input:focus,
+.exec-admin-page .table-search-input:focus {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: var(--shadow-focus-brand);
+}
+
+/* Botones legacy */
+.exec-admin-page .btn-save-changes,
+.exec-admin-page .save-button,
+.exec-admin-page .btn-green,
+.exec-admin-page .filter-button.apply-filters,
+.exec-admin-page .export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-in-out),
+              border-color var(--duration-fast) var(--ease-in-out);
+}
+
+.exec-admin-page .btn-save-changes,
+.exec-admin-page .save-button,
+.exec-admin-page .btn-green,
+.exec-admin-page .filter-button.apply-filters {
+  background: var(--brand-500);
+  color: #fff;
+  border: 1px solid var(--brand-600);
+}
+
+.exec-admin-page .btn-save-changes:hover,
+.exec-admin-page .save-button:hover,
+.exec-admin-page .btn-green:hover,
+.exec-admin-page .filter-button.apply-filters:hover {
+  background: var(--brand-600);
+}
+
+.exec-admin-page .export-button,
+.exec-admin-page .date-preset-btn {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.exec-admin-page .export-button:hover,
+.exec-admin-page .date-preset-btn:hover {
+  border-color: var(--border-default);
+  background: var(--surface-sunken);
+}
+
+.exec-admin-page .date-preset-btn.active {
+  background: rgba(123, 192, 67, 0.12);
+  border-color: rgba(123, 192, 67, 0.35);
+  color: var(--brand-700);
+}
+
+/* Tablas */
+.exec-admin-page .readings-table,
+.exec-admin-page .projections-table,
+.exec-admin-page .users-table {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-card);
+}
+
+.exec-admin-page .readings-table th,
+.exec-admin-page .projections-table th,
+.exec-admin-page .users-header {
+  background: var(--surface-sunken);
+  color: var(--text-tertiary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.exec-admin-page .readings-table td,
+.exec-admin-page .projections-table td {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.exec-admin-page .users-header,
+.exec-admin-page .users-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr 1.2fr 1fr 0.8fr;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  align-items: center;
+}
+
+.exec-admin-page .users-row {
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+}
+
+/* Hub de ajustes */
+.exec-admin-page .settings-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.exec-admin-page .settings-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  text-align: left;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.exec-admin-page .settings-hub-card:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.exec-admin-page .settings-hub-card strong {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.exec-admin-page .settings-hub-card span {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Paginación */
+.exec-table-pagination {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.exec-admin-page .error-message {
+  color: var(--danger-600);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.exec-admin-page .success-message {
+  color: var(--success-600);
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Ocultar back duplicado — Topbar ya tiene breadcrumbs */
+.exec-admin-page .back-nav-btn {
+  display: none;
+}
+
+.exec-admin-page .settings-breadcrumb {
+  display: none;
+}
+
+/* Fase 1 — Users / Config kit v2 */
+.exec-admin-page .users-header-actions {
+  text-align: center;
+}
+
+.exec-admin-page .user-username {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #64748b);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+}
+
+.exec-admin-page .users-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.exec-admin-page .users-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.exec-admin-page .card-actions .ev-field {
+  margin: 0;
+  min-width: 140px;
+}
+
+.exec-admin-page .card-actions .ev-field-label {
+  display: none;
+}
+
+.config-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.config-quick-nav .btn-gestion-empresa.ev-btn {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding-inline: 1rem;
+}

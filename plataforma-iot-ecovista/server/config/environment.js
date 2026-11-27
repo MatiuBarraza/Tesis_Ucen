@@ -1,7 +1,8 @@
 /**
  * Validación y configuración de variables de entorno
  */
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env'), override: true });
 
 const requiredEnvVars = [
   'JWT_SECRET',
@@ -93,6 +94,7 @@ module.exports = {
   
   // Frontend
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
+  corsOrigin: process.env.CORS_ORIGIN || process.env.FRONTEND_URL || 'http://localhost:3000',
   
   // Logging
   logging: {
@@ -101,11 +103,23 @@ module.exports = {
     errorFile: process.env.LOG_ERROR_FILE || 'logs/error.log'
   },
   
-  // Rate Limiting
+  // Automatización LoRa / ChirpStack / panel
+  automation: require('./automation'),
+  chirpstack: {
+    apiUrl: process.env.CHIRPSTACK_API_URL || null,
+    apiToken: process.env.CHIRPSTACK_API_TOKEN || null,
+    tenantId: process.env.CHIRPSTACK_TENANT_ID || null,
+    integrationApiKey: process.env.CHIRPSTACK_INTEGRATION_API_KEY || null,
+    mqttUrl: process.env.CHIRPSTACK_MQTT_URL || process.env.MQTT_BROKER_URL || 'mqtt://127.0.0.1:1883',
+    mqttTopic: process.env.CHIRPSTACK_MQTT_TOPIC || 'application/+/device/+/event/up',
+    mqttEnabled: process.env.CHIRPSTACK_MQTT_ENABLED !== 'false',
+  },
+
+  // Rate Limiting (en desarrollo más permisivo: dashboard carga ~15 requests por vista)
   rateLimit: {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000, // 15 minutos
-    maxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
-    loginMax: parseInt(process.env.RATE_LIMIT_LOGIN_MAX) || 5,
-    loginWindowMs: parseInt(process.env.RATE_LIMIT_LOGIN_WINDOW_MS) || 15 * 60 * 1000
+    maxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || (process.env.NODE_ENV === 'production' ? 150 : 500),
+    loginMax: parseInt(process.env.RATE_LIMIT_LOGIN_MAX) || (process.env.NODE_ENV === 'production' ? 5 : 30),
+    loginWindowMs: parseInt(process.env.RATE_LIMIT_LOGIN_WINDOW_MS) || (process.env.NODE_ENV === 'production' ? 15 * 60 * 1000 : 60 * 1000) // prod: 15 min, dev: 1 min
   }
 };

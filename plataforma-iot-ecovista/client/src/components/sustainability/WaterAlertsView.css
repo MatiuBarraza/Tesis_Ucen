@@ -1,0 +1,44 @@
+.water-alerts-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.water-alerts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--eco-space-4);
+  margin-bottom: var(--eco-space-5);
+}
+
+.water-alerts-table-wrap {
+  overflow-x: auto;
+}
+
+.water-alert-type {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.water-alert-type.type-fuga {
+  background: rgba(192, 57, 43, 0.12);
+  color: var(--eco-danger);
+}
+
+.water-alert-type.type-consumo_alto {
+  background: rgba(212, 160, 23, 0.15);
+  color: var(--eco-warning);
+}
+
+.water-alerts-table tr.active-row td {
+  background: rgba(92, 142, 160, 0.06);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.65rem !important;
+  font-size: 0.75rem !important;
+}

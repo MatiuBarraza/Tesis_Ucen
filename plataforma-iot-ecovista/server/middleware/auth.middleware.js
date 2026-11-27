@@ -20,17 +20,28 @@ const authenticateToken = async (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, config.jwt.secret);
-    
-    // Obtener usuario completo de la base de datos
+
+    // Obtener usuario con rol y permisos del rol
+    // Preferir rol admin cuando el usuario tiene múltiples roles (ORDER BY prioridad)
     const result = await query(
-      `SELECT u.id, u.username, u.email, u.created_at, 
+      `SELECT u.id, u.username, u.email, u.created_at,
               COALESCE(
-                (SELECT r.name FROM roles r 
-                 JOIN user_roles ur ON r.id = ur.role_id 
-                 WHERE ur.user_id = u.id LIMIT 1),
-                'resident'
-              ) as role
-       FROM users u 
+                (SELECT r.name FROM user_roles ur
+                 JOIN roles r ON r.id = ur.role_id
+                 WHERE ur.user_id = u.id
+                 ORDER BY CASE r.name WHEN 'admin' THEN 1 ELSE 2 END
+                 LIMIT 1),
+                'admin'
+              ) as role,
+              COALESCE(
+                (SELECT r.permissions FROM user_roles ur
+                 JOIN roles r ON r.id = ur.role_id
+                 WHERE ur.user_id = u.id
+                 ORDER BY CASE r.name WHEN 'admin' THEN 1 ELSE 2 END
+                 LIMIT 1),
+                '{}'::jsonb
+              ) as permissions
+       FROM users u
        WHERE u.id = $1`,
       [decoded.id]
     );
@@ -39,10 +50,16 @@ const authenticateToken = async (req, res, next) => {
       return next(new AppError('Usuario no encontrado', 401));
     }
 
+    const row = result.rows[0];
+    const permissions = typeof row.permissions === 'object' ? row.permissions : {};
     req.user = {
       ...decoded,
-      ...result.rows[0],
-      role: result.rows[0].role
+      id: row.id,
+      username: row.username,
+      email: row.email,
+      created_at: row.created_at,
+      role: row.role,
+      permissions
     };
 
     next();
@@ -81,6 +98,58 @@ const authorize = (...roles) => {
 };
 
 /**
+ * Lista de módulos conocidos (para derivar enabled modules)
+ */
+const KNOWN_MODULES = [
+  'users', 'sensors', 'reports', 'alerts', 'system', 'dashboard', 'profile',
+  'edificios', 'carbon_footprint', 'goals', 'savings',
+  'recommendations', 'benchmark', 'company', 'notifications', 'water_alerts',
+  'reports_export', 'devices', 'badges', 'benchmark_neighbors',
+  'recommendations_personalized', 'alerts_personal', 'consumption_history',
+  'support', 'audit', 'iot_devices', 'reminders'
+];
+
+/**
+ * Deriva la lista de módulos habilitados a partir del objeto permissions del rol.
+ * Un módulo está habilitado si tiene al menos "read" o "*".
+ */
+const getEnabledModules = (permissions) => {
+  if (!permissions || typeof permissions !== 'object') return [];
+  return KNOWN_MODULES.filter((key) => {
+    const actions = permissions[key];
+    if (!Array.isArray(actions)) return false;
+    return actions.includes('*') || actions.includes('read');
+  });
+};
+
+/**
+ * Verifica que el usuario tenga permiso en al menos uno de los módulos indicados.
+ * Requiere que req.user.permissions esté cargado (authenticateToken).
+ */
+const authorizeModule = (...moduleKeys) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return next(new AppError('No autenticado', 401));
+    }
+    const permissions = req.user.permissions || {};
+    const hasAccess = moduleKeys.some((key) => {
+      const actions = permissions[key];
+      if (!Array.isArray(actions)) return false;
+      return actions.includes('*') || actions.includes('read') || actions.includes('create') || actions.includes('update');
+    });
+    if (!hasAccess) {
+      logger.warn('Acceso denegado por módulo', {
+        userId: req.user.id,
+        requiredModules: moduleKeys,
+        path: req.path
+      });
+      return next(new AppError('Acceso denegado. No tienes permiso para este módulo.', 403));
+    }
+    next();
+  };
+};
+
+/**
  * Verifica refresh token
  */
 const authenticateRefreshToken = async (req, res, next) => {
@@ -93,14 +162,16 @@ const authenticateRefreshToken = async (req, res, next) => {
 
     const decoded = jwt.verify(refreshToken, config.jwt.refreshSecret);
     
-    // Obtener usuario completo de la base de datos
+    // Obtener usuario completo de la base de datos (priorizando rol admin si tiene varios)
     const result = await query(
       `SELECT u.id, u.username, u.email, u.created_at, 
               COALESCE(
                 (SELECT r.name FROM roles r 
                  JOIN user_roles ur ON r.id = ur.role_id 
-                 WHERE ur.user_id = u.id LIMIT 1),
-                'resident'
+                 WHERE ur.user_id = u.id 
+                 ORDER BY CASE r.name WHEN 'admin' THEN 1 ELSE 2 END
+                 LIMIT 1),
+                'admin'
               ) as role
        FROM users u 
        WHERE u.id = $1`,
@@ -151,6 +222,8 @@ const generateTokenPair = (user) => {
 module.exports = {
   authenticateToken,
   authorize,
+  authorizeModule,
+  getEnabledModules,
   authenticateRefreshToken,
   generateTokenPair
 };

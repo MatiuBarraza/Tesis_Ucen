@@ -1,0 +1,29 @@
+{
+  "short_name": "EcoVista",
+  "name": "EcoVista - Plataforma IoT",
+  "description": "Plataforma de monitoreo de consumo energético y agua",
+  "icons": [
+    {
+      "src": "logo-ecovista.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo-ecovista.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo-ecovista.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#7BC043",
+  "background_color": "#0B1117"
+}

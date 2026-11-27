@@ -1,0 +1,117 @@
+/**
+ * EcoVista — tema personalizado para driver.js
+ */
+
+.driver-popover.ecovista-driver-popover {
+  min-width: 300px;
+  max-width: 360px;
+  padding: 1.15rem 1.15rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(123, 192, 67, 0.22);
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow:
+    0 22px 48px rgba(2, 6, 23, 0.22),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+  color: #0f172a;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-title {
+  margin: 0 0 0.45rem;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-progress-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7bc043;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-footer {
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
+.driver-popover.ecovista-driver-popover button {
+  min-height: 36px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-prev-btn {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #e2e8f0;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-prev-btn:hover {
+  background: #e2e8f0;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-next-btn,
+.driver-popover.ecovista-driver-popover .driver-popover-close-btn-text {
+  background: linear-gradient(135deg, #8fd14f 0%, #7bc043 45%, #61a032 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(123, 192, 67, 0.32);
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-next-btn:hover,
+.driver-popover.ecovista-driver-popover .driver-popover-close-btn-text:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-close-btn {
+  color: #94a3b8;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-close-btn:hover {
+  color: #64748b;
+}
+
+.driver-popover.ecovista-driver-popover .driver-popover-arrow {
+  border-color: #ffffff;
+}
+
+.driver-active-element,
+.driver-active-element * {
+  pointer-events: none;
+}
+
+.driver-overlay {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+@media (max-width: 480px) {
+  .driver-popover.ecovista-driver-popover {
+    min-width: 0;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.ecovista-driver-popover button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,32 @@
+.panel-trend-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.panel-trend-tab-bar {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.panel-trend-tab-bar button {
+  border: 1px solid rgba(157, 184, 56, 0.35);
+  background: transparent;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.panel-trend-tab-bar button.active {
+  background: #9db838;
+  color: #fff;
+  border-color: #9db838;
+}
+
+.chart-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6c757d;
+}

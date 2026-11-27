@@ -1,36 +1,53 @@
 {
   "name": "ecovista-server",
-  "version": "1.0.0",
-  "description": "Backend server for EcoVista IoT Platform",
+  "version": "1.2.0",
+  "description": "Backend server for EcoVista IoT Platform - Arquitectura MVC con seguridad mejorada",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "init-db": "node init-db.js",
     "migrate": "node migrations/run-migrations.js",
+    "db:purge-simulated": "node scripts/purge-simulated-data.js",
     "backup": "node scripts/backup-db.js",
     "update-env": "node scripts/update-env.js",
-    "fix-admin": "node scripts/fix-admin-role.js"
+    "fix-admin": "node scripts/ensure-admin-complete.js",
+    "ensure-admin": "node scripts/ensure-admin-complete.js",
+    "bootstrap": "node scripts/ensure-operational-data.js",
+    "db:purge-demo": "node scripts/purge-demo-data.js",
+    "db:seed-water-usage": "node scripts/generate-demo-usage.js",
+    "db:reset-keep-users": "node scripts/reset-data-keep-users.js",
+    "test:chirpstack-uplink": "node scripts/test-chirpstack-uplink-local.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint . --ext .js"
   },
   "dependencies": {
-    "express": "^4.18.2",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "compression": "^1.7.4",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.11.3",
-    "body-parser": "^1.20.2",
-    "helmet": "^7.1.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
+    "handlebars": "^4.7.8",
+    "helmet": "^7.1.0",
     "joi": "^17.11.0",
-    "sanitize-html": "^2.11.0",
-    "winston": "^3.11.0",
-    "compression": "^1.7.4",
+    "jsonwebtoken": "^9.0.2",
+    "mqtt": "^5.15.1",
     "nodemailer": "^6.9.7",
-    "handlebars": "^4.7.8"
+    "pdfkit": "^0.15.2",
+    "pg": "^8.11.3",
+    "prom-client": "^15.1.3",
+    "qrcode": "^1.5.4",
+    "redis": "^4.7.0",
+    "sanitize-html": "^2.11.0",
+    "socket.io": "^4.8.1",
+    "speakeasy": "^2.0.0",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.11.0"
   },
   "devDependencies": {
+    "eslint": "^8.57.1",
     "nodemon": "^3.0.2"
   }
 }
-

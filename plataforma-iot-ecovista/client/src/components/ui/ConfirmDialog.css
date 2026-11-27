@@ -1,0 +1,48 @@
+.confirm-modal-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.confirm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--signal-info) 14%, transparent);
+  color: var(--signal-info);
+}
+
+.confirm-icon--danger {
+  background: color-mix(in srgb, var(--signal-critical) 14%, transparent);
+  color: var(--signal-critical);
+}
+
+.confirm-icon--warning {
+  background: color-mix(in srgb, var(--signal-warn) 16%, transparent);
+  color: var(--signal-warn);
+}
+
+.confirm-icon--primary,
+.confirm-icon--info {
+  background: color-mix(in srgb, var(--brand-500, #7bc043) 14%, transparent);
+  color: var(--brand-600, #61a032);
+}
+
+.confirm-message {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .confirm-modal-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

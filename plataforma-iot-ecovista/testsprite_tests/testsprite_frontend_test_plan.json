@@ -1,0 +1,1976 @@
+[
+  {
+    "id": "TC001",
+    "title": "Sign in and reach the executive panel",
+    "description": "An administrator can authenticate and land on the executive dashboard after submitting valid credentials.",
+    "category": "Admin Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive panel is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Sign out from the profile page",
+    "description": "An administrator can sign out from the profile page and return to the login screen.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /perfil"
+      },
+      {
+        "type": "action",
+        "description": "Sign out from the profile page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login screen is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Move between key sections from the sidebar",
+    "description": "An authenticated user can navigate from the dashboard to the main monitoring and profile sections using the sidebar.",
+    "category": "Sidebar Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the sidebar navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to the IoT inventory section"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to the sensor health section"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to the profile section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the profile section is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Sign out from the sidebar",
+    "description": "An authenticated user can log out from the main navigation and return to the login screen.",
+    "category": "Sidebar Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the sidebar navigation"
+      },
+      {
+        "type": "action",
+        "description": "Click the sign out action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login screen is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Create a new admin user",
+    "description": "An administrator can create a new user and see it added to the list.",
+    "category": "User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /gestion-usuarios"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new user"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the required user details with valid values"
+      },
+      {
+        "type": "action",
+        "description": "Submit the new user form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new user appears in the user list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Delete a user after confirmation",
+    "description": "An administrator can delete a user, confirm the action, and see the user removed from the list.",
+    "category": "User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /gestion-usuarios"
+      },
+      {
+        "type": "action",
+        "description": "Create a user to delete if needed"
+      },
+      {
+        "type": "action",
+        "description": "Delete the selected user"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is removed from the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Switch dashboard timeframe",
+    "description": "An authenticated user can change the executive dashboard timeframe and see the dashboard remain available with updated content.",
+    "category": "Executive Panel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Change the dashboard timeframe to a different range"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard shows updated trend information"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Edit an existing user",
+    "description": "An administrator can update an existing user and see the changed details reflected in the list.",
+    "category": "User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /gestion-usuarios"
+      },
+      {
+        "type": "action",
+        "description": "Open a user for editing"
+      },
+      {
+        "type": "action",
+        "description": "Change the user details to valid updated values"
+      },
+      {
+        "type": "action",
+        "description": "Save the user changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated user details are shown in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Refresh dashboard data",
+    "description": "An authenticated user can refresh the executive dashboard and continue seeing dashboard data after the refresh action completes.",
+    "category": "Executive Panel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the dashboard refresh action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated KPI content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Change password from the profile page",
+    "description": "An administrator can change their password from the profile page and see the change complete successfully.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /perfil"
+      },
+      {
+        "type": "action",
+        "description": "Enter the current password"
+      },
+      {
+        "type": "action",
+        "description": "Enter a new valid password"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the new password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the password change form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password update confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Filter reports by date range and grouping",
+    "description": "An admin can change the report date range and grouping and review the resulting report view.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Change the date range"
+      },
+      {
+        "type": "action",
+        "description": "Change the grouping"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the report results are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected report filters are reflected"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Export the report as CSV",
+    "description": "An admin can export the current report view as a CSV file from the reports page.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Click the CSV export action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the CSV export action is available on the reports page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Export the report as PDF",
+    "description": "An admin can export the current report view as a PDF file from the reports page.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Click the PDF export action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the PDF export action is available on the reports page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Review the IoT inventory and update the device list",
+    "description": "This verifies that an authenticated admin can open the IoT inventory, review connected devices, apply filters, and see the list update.",
+    "category": "IoT Inventory",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the IoT inventory"
+      },
+      {
+        "type": "action",
+        "description": "Apply a device filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the inventory list updates to reflect the selected filter"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Review water alert timeline",
+    "description": "An administrator can open water alerts and review the current timeline of water-related events.",
+    "category": "Water Alerts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for water alerts"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the water alert timeline is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify active water-related events are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Search and page through the user list",
+    "description": "An administrator can search the user table and browse paginated results to find a target user.",
+    "category": "User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /gestion-usuarios"
+      },
+      {
+        "type": "action",
+        "description": "Search for a user using a unique term"
+      },
+      {
+        "type": "action",
+        "description": "Move to the next page of results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user list is filtered and paginated results are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Review carbon footprint metrics and goals",
+    "description": "An administrator can open carbon footprint tracking and review emissions metrics, goals, and progress.",
+    "category": "Carbon Footprint",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for carbon footprint"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify carbon metrics are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify reduction goals and progress are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Export panel data",
+    "description": "An authenticated user can export executive panel data from the dashboard and see an export confirmation state.",
+    "category": "Executive Panel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the dashboard export action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an export confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Review sensor health status and communication quality",
+    "description": "This verifies that an authenticated admin can open sensor health monitoring and inspect the health summary, availability, and signal quality information.",
+    "category": "IoT Health",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open sensor health monitoring"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sensor health metrics are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a health status summary is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC020",
+    "title": "Review consolidated sustainability metrics",
+    "description": "This verifies that an authenticated admin can open the sustainability center and inspect consolidated environmental metrics.",
+    "category": "Sustainability Center",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the sustainability center"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sustainability metrics are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the consolidated environmental view is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC021",
+    "title": "Create a new carbon reduction goal",
+    "description": "An administrator can create a new carbon footprint goal and see it added to the view.",
+    "category": "Carbon Footprint",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for carbon footprint"
+      },
+      {
+        "type": "action",
+        "description": "Click the new goal control"
+      },
+      {
+        "type": "action",
+        "description": "Complete the goal creation form with valid values"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new carbon goal is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the goal progress appears in the carbon footprint view"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC022",
+    "title": "Return from user management to the dashboard",
+    "description": "An administrator can navigate back from user management and see the executive dashboard.",
+    "category": "User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /gestion-usuarios"
+      },
+      {
+        "type": "action",
+        "description": "Return to the panel from user management"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC023",
+    "title": "Return from reports to the executive dashboard",
+    "description": "An admin can leave the reports page and return to the executive dashboard.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Click the back to panel action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC024",
+    "title": "Refresh the IoT inventory and keep browsing the updated list",
+    "description": "This verifies that an authenticated admin can refresh the IoT inventory and continue reviewing the updated device list.",
+    "category": "IoT Inventory",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the IoT inventory"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for the inventory"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the inventory list is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC025",
+    "title": "Refresh water alerts",
+    "description": "An administrator can refresh water alerts and see the timeline update in the view.",
+    "category": "Water Alerts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for water alerts"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for the water alerts view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the water alert timeline is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the latest alert data is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC026",
+    "title": "Review sustainability insights and score",
+    "description": "An admin can open the insights view and review the sustainability gauges, callouts, score, and recommendations.",
+    "category": "Insights and Score",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the insights view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify insight gauges are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sustainability score recommendations are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC027",
+    "title": "Create a new alert threshold",
+    "description": "An administrator can create an alert threshold and see it added to the thresholds list.",
+    "category": "Configuration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /configuracion"
+      },
+      {
+        "type": "action",
+        "description": "Open the thresholds section"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new threshold"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the threshold fields with valid values"
+      },
+      {
+        "type": "action",
+        "description": "Submit the threshold form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new threshold appears in the thresholds list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC028",
+    "title": "Review forecast charts",
+    "description": "An administrator can open predictive analytics and review the projected consumption forecast.",
+    "category": "Predictive Analytics",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for predictive analytics"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify forecast charts are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify projected consumption trends are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC029",
+    "title": "Open the print flow from reports",
+    "description": "An admin can start printing the current report from the reports page.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Click the print action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the print flow is opened"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC030",
+    "title": "Delete a threshold after confirmation",
+    "description": "An administrator can delete an alert threshold, confirm the action, and see it removed from the list.",
+    "category": "Configuration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /configuracion"
+      },
+      {
+        "type": "action",
+        "description": "Open the thresholds section"
+      },
+      {
+        "type": "action",
+        "description": "Delete an existing threshold"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the threshold is removed from the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC031",
+    "title": "Refresh sensor health information and review the latest status",
+    "description": "This verifies that an authenticated admin can refresh the sensor health view and see the latest health information remain available.",
+    "category": "IoT Health",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open sensor health monitoring"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for sensor health"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sensor health information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC032",
+    "title": "Return from insights to the executive dashboard",
+    "description": "An admin can leave the insights view and return to the executive dashboard.",
+    "category": "Insights and Score",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the insights view"
+      },
+      {
+        "type": "action",
+        "description": "Click the back to panel action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC033",
+    "title": "Return from the IoT inventory to the executive dashboard",
+    "description": "This verifies that an authenticated admin can leave the IoT inventory and return to the executive dashboard.",
+    "category": "IoT Inventory",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the IoT inventory"
+      },
+      {
+        "type": "action",
+        "description": "Click the back button to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC034",
+    "title": "Return from water alerts to the panel",
+    "description": "An administrator can leave the water alerts view and return to the executive dashboard.",
+    "category": "Water Alerts",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for water alerts"
+      },
+      {
+        "type": "action",
+        "description": "Click the back control to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify KPI cards are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC035",
+    "title": "Save configuration changes",
+    "description": "An administrator can update configuration settings and see the changes persist after saving.",
+    "category": "Configuration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /configuracion"
+      },
+      {
+        "type": "action",
+        "description": "Change a configuration setting to a valid new value"
+      },
+      {
+        "type": "action",
+        "description": "Save the configuration changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated configuration remains visible after saving"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC036",
+    "title": "Retry dashboard after an empty or blocked state",
+    "description": "An authenticated user encountering a blocked dashboard view can retry loading and see the dashboard content available again.",
+    "category": "Executive Panel",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Wait for an empty or blocked dashboard state to appear"
+      },
+      {
+        "type": "action",
+        "description": "Click the retry action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard content is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC037",
+    "title": "Refresh sustainability data and review the updated view",
+    "description": "This verifies that an authenticated admin can refresh the sustainability center and continue reviewing the updated environmental data.",
+    "category": "Sustainability Center",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the sustainability center"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for sustainability data"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sustainability data is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC038",
+    "title": "View profile details and return to the dashboard",
+    "description": "An administrator can review their profile information and return to the executive dashboard.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /perfil"
+      },
+      {
+        "type": "action",
+        "description": "Review the profile information"
+      },
+      {
+        "type": "action",
+        "description": "Return to the panel from the profile view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC039",
+    "title": "Refresh the report view",
+    "description": "An admin can refresh the reports page and continue reviewing the report data.",
+    "category": "Reports",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open reports"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify refreshed report data is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC040",
+    "title": "Return from sensor health monitoring to the executive dashboard",
+    "description": "This verifies that an authenticated admin can leave sensor health monitoring and return to the executive dashboard.",
+    "category": "IoT Health",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open sensor health monitoring"
+      },
+      {
+        "type": "action",
+        "description": "Click the back button to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC041",
+    "title": "Refresh carbon footprint data",
+    "description": "An administrator can refresh carbon footprint data and review the latest metrics in the view.",
+    "category": "Carbon Footprint",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for carbon footprint"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for the carbon footprint view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify carbon metrics are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated carbon data is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC042",
+    "title": "Browse the notification center",
+    "description": "An admin can open the notification center and review the list of system notifications and alerts.",
+    "category": "Notification Center",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open notifications"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the notification list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system alerts and events are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC043",
+    "title": "Switch between configuration sections",
+    "description": "An administrator can move between system, alerts, thresholds, and company sections within configuration.",
+    "category": "Configuration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /configuracion"
+      },
+      {
+        "type": "action",
+        "description": "Open the system section"
+      },
+      {
+        "type": "action",
+        "description": "Open the alerts section"
+      },
+      {
+        "type": "action",
+        "description": "Open the thresholds section"
+      },
+      {
+        "type": "action",
+        "description": "Open the company section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the configuration sections are available"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC044",
+    "title": "Return from the sustainability center to the executive dashboard",
+    "description": "This verifies that an authenticated admin can leave the sustainability center and return to the executive dashboard.",
+    "category": "Sustainability Center",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the sustainability center"
+      },
+      {
+        "type": "action",
+        "description": "Click the back button to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC045",
+    "title": "Return from carbon footprint to the panel",
+    "description": "An administrator can leave carbon footprint tracking and return to the executive dashboard.",
+    "category": "Carbon Footprint",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for carbon footprint"
+      },
+      {
+        "type": "action",
+        "description": "Click the back control to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the KPI cards are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC046",
+    "title": "Mark a notification as read",
+    "description": "An admin can mark a notification as read and see its state change in the notification list.",
+    "category": "Notification Center",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open notifications"
+      },
+      {
+        "type": "action",
+        "description": "Mark one notification as read"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the notification is shown as read"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the notification remains in the list"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC047",
+    "title": "Evaluate alerts from configuration",
+    "description": "An administrator can run alert evaluation from configuration and see the evaluation result.",
+    "category": "Configuration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /configuracion"
+      },
+      {
+        "type": "action",
+        "description": "Click the action to evaluate alerts now"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an evaluation result is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC048",
+    "title": "Refresh forecast data",
+    "description": "An administrator can refresh predictive analytics and review the latest forecast output.",
+    "category": "Predictive Analytics",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for predictive analytics"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh control for the forecast view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify forecast charts are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the latest forecast output is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC049",
+    "title": "Refresh sustainability insights data",
+    "description": "An admin can refresh the insights view and see updated insight data remain available on the page.",
+    "category": "Insights and Score",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the insights view"
+      },
+      {
+        "type": "action",
+        "description": "Click the refresh action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated insight data is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the sustainability score remains visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC050",
+    "title": "Return from predictive analytics to the panel",
+    "description": "An administrator can leave predictive analytics and return to the executive dashboard.",
+    "category": "Predictive Analytics",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the admin password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation entry for predictive analytics"
+      },
+      {
+        "type": "action",
+        "description": "Click the back control to return to the panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the executive dashboard is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the KPI cards are visible"
+      }
+    ],
+    "priority": "Medium"
+  }
+]

@@ -1,0 +1,80 @@
+.heatmap-card.section-card {
+  margin-bottom: 1.5rem;
+}
+
+.heatmap-card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.heatmap-hint {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin: 0 0 1rem 0;
+  max-width: 800px;
+}
+
+.dark-mode .heatmap-hint {
+  color: #9d9a94;
+}
+
+.heatmap-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.dark-mode .heatmap-table-wrap {
+  border-color: #3d3d42;
+}
+
+.heatmap-table {
+  border-collapse: collapse;
+  font-size: 0.65rem;
+}
+
+.heatmap-corner {
+  width: 2rem;
+  background: #f8f9fa;
+}
+
+.dark-mode .heatmap-corner {
+  background: #1e1e1e;
+}
+
+.heatmap-hour {
+  min-width: 1.1rem;
+  padding: 0.2rem;
+  text-align: center;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.dark-mode .heatmap-hour {
+  color: #9d9a94;
+}
+
+.heatmap-dow {
+  text-align: right;
+  padding: 0.15rem 0.4rem 0.15rem 0;
+  white-space: nowrap;
+  color: #6c757d;
+  background: #f8f9fa;
+}
+
+.dark-mode .heatmap-dow {
+  background: #1e1e1e;
+  color: #9d9a94;
+}
+
+.heatmap-cell {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .heatmap-cell {
+  border-color: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,323 @@
+version: "2"
+type: frontend
+tech_stack:
+  - JavaScript
+  - React 18
+  - Vite 5
+  - React Router 7
+  - Axios
+  - Tailwind CSS
+  - Recharts
+  - Framer Motion
+  - Socket.io client
+  - Zustand
+routes:
+  - path: /
+    file: client/src/App.js
+    auth_required: true
+    description: Redirects to /panel when authenticated
+  - path: /panel
+    file: client/src/features/panel/AdminPanelView.js
+    auth_required: true
+    description: Executive dashboard with KPIs, consumption cards, trends, savings panel
+  - path: /inventario-iot
+    file: client/src/features/iot/IotInventoryView.js
+    auth_required: true
+    description: IoT device inventory with filters and refresh
+  - path: /salud-iot
+    file: client/src/features/iot/SensorHealthView.js
+    auth_required: true
+    description: Sensor health monitoring and status
+  - path: /sustentabilidad
+    file: client/src/components/sustainability/SustainabilityLoraView.js
+    auth_required: true
+    description: Environmental sustainability center with LoRa data
+  - path: /alertas-agua
+    file: client/src/components/sustainability/WaterAlertsView.js
+    auth_required: true
+    description: Water consumption alerts and thresholds
+  - path: /huella-carbono
+    file: client/src/features/sustainability/CarbonFootprintView.js
+    auth_required: true
+    description: Carbon footprint tracking and goals
+  - path: /prediccion
+    file: client/src/features/analytics/ForecastView.js
+    auth_required: true
+    description: Predictive analytics and forecasting
+  - path: /insights
+    file: client/src/features/sustainability/InsightsView.js
+    auth_required: true
+    description: Sustainability insights and score
+  - path: /notificaciones
+    file: client/src/features/notifications/NotificationsPageView.js
+    auth_required: true
+    description: Alert notification center
+  - path: /informes
+    file: client/src/features/reports/ReportsView.js
+    auth_required: true
+    description: Reports with date range, export CSV/PDF, print
+  - path: /gestion-usuarios
+    file: client/src/Dashboard.js
+    auth_required: true
+    description: User management CRUD for admin
+  - path: /configuracion
+    file: client/src/Dashboard.js
+    auth_required: true
+    description: System configuration with sub-views (sistema, alertas, umbrales, empresa)
+  - path: /perfil
+    file: client/src/features/account/ProfileView.js
+    auth_required: true
+    description: User profile, password change, logout
+  - path: /reset-password
+    file: client/src/Login.js
+    auth_required: false
+    description: Password reset form with token
+features:
+  - name: Admin Login
+    description: Login with username/email and password for admin access
+    files:
+      - client/src/Login.js
+      - client/src/App.js
+    entry_route: /
+    user_interactions:
+      - Fill email/username input field
+      - Fill password input field
+      - Click Iniciar sesión button
+      - Click Olvidé mi contraseña link to open forgot password view
+      - Fill forgot email and submit recovery request
+      - See error message on invalid credentials
+    api_calls:
+      - method: POST
+        endpoint: /api/auth/login
+      - method: POST
+        endpoint: /api/auth/forgot-password
+    auth_required: false
+  - name: Sidebar Navigation
+    description: Navigate all admin sections via sidebar menu groups
+    files:
+      - client/src/components/layout/Sidebar.js
+      - client/src/config/navigation.js
+    entry_route: /panel
+    user_interactions:
+      - Click sidebar toggle to collapse/expand
+      - Click mobile menu button to open sidebar
+      - Navigate to Panel ejecutivo, Inventario IoT, Salud IoT
+      - Navigate to Centro ambiental, Alertas de agua, Huella de carbono
+      - Navigate to Análisis predictivo, Insights y score, Centro de alertas
+      - Navigate to Informes, Usuarios, Configuración, Perfil
+      - Click Cerrar sesión button
+    api_calls: []
+    auth_required: true
+  - name: Executive Panel
+    description: Main dashboard with consumption KPIs, charts, time range picker
+    files:
+      - client/src/features/panel/AdminPanelView.js
+      - client/src/features/panel/ConsumptionCards.js
+      - client/src/Dashboard.js
+    entry_route: /panel
+    user_interactions:
+      - Change timeframe selector (7/30/90 days)
+      - Click Actualizar refresh button
+      - View consumption cards and trend charts
+      - Click Reintentar on error state
+      - Use onboarding tour button
+      - Export panel data to CSV
+    api_calls:
+      - method: GET
+        endpoint: /api/sensors/dashboard
+      - method: GET
+        endpoint: /api/analytics/insights
+    auth_required: true
+  - name: IoT Inventory
+    description: List and filter IoT devices
+    files:
+      - client/src/features/iot/IotInventoryView.js
+    entry_route: /inventario-iot
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - Filter and browse device list
+    api_calls:
+      - method: GET
+        endpoint: /api/iot/devices
+    auth_required: true
+  - name: IoT Health
+    description: Monitor sensor health status
+    files:
+      - client/src/features/iot/SensorHealthView.js
+    entry_route: /salud-iot
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - View sensor health metrics
+    api_calls:
+      - method: GET
+        endpoint: /api/iot/health
+    auth_required: true
+  - name: Sustainability Center
+    description: Environmental data and LoRa sustainability view
+    files:
+      - client/src/components/sustainability/SustainabilityLoraView.js
+    entry_route: /sustentabilidad
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - Browse sustainability metrics
+    api_calls:
+      - method: GET
+        endpoint: /api/sustainability
+    auth_required: true
+  - name: Water Alerts
+    description: Water consumption alerts management
+    files:
+      - client/src/components/sustainability/WaterAlertsView.js
+    entry_route: /alertas-agua
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - View water alert timeline
+    api_calls:
+      - method: GET
+        endpoint: /api/water-alerts
+    auth_required: true
+  - name: Carbon Footprint
+    description: CO2 footprint tracking with goals
+    files:
+      - client/src/features/sustainability/CarbonFootprintView.js
+    entry_route: /huella-carbono
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - Click Nueva meta to create goal
+      - View carbon metrics and goals
+    api_calls:
+      - method: GET
+        endpoint: /api/carbon-footprint
+    auth_required: true
+  - name: Predictive Analytics
+    description: Forecast consumption trends
+    files:
+      - client/src/features/analytics/ForecastView.js
+    entry_route: /prediccion
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - View forecast charts
+    api_calls:
+      - method: GET
+        endpoint: /api/analytics/forecast
+    auth_required: true
+  - name: Insights and Score
+    description: Sustainability insights and scoring
+    files:
+      - client/src/features/sustainability/InsightsView.js
+    entry_route: /insights
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - View insight gauges and callouts
+    api_calls:
+      - method: GET
+        endpoint: /api/analytics/insights
+    auth_required: true
+  - name: Notification Center
+    description: System alerts and notifications
+    files:
+      - client/src/features/notifications/NotificationsPageView.js
+    entry_route: /notificaciones
+    user_interactions:
+      - Click Volver al panel back button
+      - Browse notification list
+      - Mark notifications as read
+    api_calls:
+      - method: GET
+        endpoint: /api/notifications
+    auth_required: true
+  - name: Reports
+    description: Generate and export consumption reports
+    files:
+      - client/src/features/reports/ReportsView.js
+    entry_route: /informes
+    user_interactions:
+      - Click Volver al panel back button
+      - Click Actualizar refresh button
+      - Change date range and grouping
+      - Click Export CSV button
+      - Click Export PDF button
+      - Click Imprimir print button
+    api_calls:
+      - method: GET
+        endpoint: /api/sensors/reports
+    auth_required: true
+  - name: User Management
+    description: Admin CRUD for users
+    files:
+      - client/src/Dashboard.js
+    entry_route: /gestion-usuarios
+    user_interactions:
+      - Click Volver al panel back button
+      - Create new user
+      - Edit existing user
+      - Delete user with confirmation dialog
+      - Search and paginate user table
+    api_calls:
+      - method: GET
+        endpoint: /api/users
+      - method: POST
+        endpoint: /api/users
+      - method: PUT
+        endpoint: /api/users/:id
+      - method: DELETE
+        endpoint: /api/users/:id
+    auth_required: true
+  - name: Configuration
+    description: System settings with sub-views for alerts, thresholds, company
+    files:
+      - client/src/Dashboard.js
+    entry_route: /configuracion
+    user_interactions:
+      - Navigate config sub-views (sistema, alertas, umbrales, empresa)
+      - Click Guardar cambios to save settings
+      - Create and delete alert thresholds
+      - Click Evaluar ahora to evaluate alerts
+      - Use breadcrumb navigation
+    api_calls:
+      - method: GET
+        endpoint: /api/company/settings
+      - method: PUT
+        endpoint: /api/company/settings
+    auth_required: true
+  - name: User Profile
+    description: Profile view with password change and logout
+    files:
+      - client/src/features/account/ProfileView.js
+    entry_route: /perfil
+    user_interactions:
+      - Click Volver al panel back button
+      - View profile information
+      - Change password with current/new/confirm fields
+      - Click Cerrar sesión to logout
+    api_calls:
+      - method: GET
+        endpoint: /api/user/profile
+      - method: PUT
+        endpoint: /api/user/profile
+      - method: PUT
+        endpoint: /api/user/password
+    auth_required: true
+  - name: Topbar Actions
+    description: Header actions including screenshot and notifications
+    files:
+      - client/src/components/layout/Topbar.js
+      - client/src/components/layout/MainLayout.js
+    entry_route: /panel
+    user_interactions:
+      - Click screenshot/capture button
+      - Open notification dropdown
+      - Toggle dark mode if available
+    api_calls: []
+    auth_required: true
+known_limitations:
+  - issue: Dev server may limit concurrent test load; prefer production build for full test suite
+    location: client/vite.config.js
+    impact: TestSprite caps tests at 15 in dev mode

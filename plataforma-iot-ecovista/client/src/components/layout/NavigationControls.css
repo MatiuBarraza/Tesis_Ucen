@@ -1,0 +1,46 @@
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 0.75rem;
+  margin-right: 0.75rem;
+  border-right: 1px solid var(--ev-border, rgba(0, 0, 0, 0.08));
+}
+
+html.dark-mode .nav-controls {
+  border-right-color: var(--ev-border, rgba(255, 255, 255, 0.1));
+}
+
+.nav-controls-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ev-text-secondary, #64748b);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.nav-controls-btn:hover:not(:disabled) {
+  background: var(--ev-surface-hover, rgba(0, 0, 0, 0.05));
+  color: var(--ev-text-primary, #0f172a);
+  transform: translateY(-1px);
+}
+
+.nav-controls-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-controls-btn--dashboard {
+  color: var(--ev-brand, #9db838);
+}
+
+.nav-controls-btn:focus-visible {
+  outline: 2px solid var(--ev-brand, #9db838);
+  outline-offset: 2px;
+}

@@ -1,0 +1,358 @@
+/**
+ * EcoVista primitivos — PageShell, MetricValue, UplinkAgeChip, UplinkPulse
+ * (.interface-design/system.md · Fase C)
+ */
+
+/* ── PageShell ── */
+.eco-page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-7, 2rem);
+  padding: var(--eco-space-6, 1.5rem) var(--eco-space-6, 1.5rem) var(--eco-space-7, 2rem);
+}
+
+.eco-page-shell-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-2, 0.5rem);
+}
+
+.eco-page-shell-eyebrow {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.eco-page-shell-cobre-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--brand-500);
+  border: none;
+  margin: 0;
+}
+
+.eco-page-shell-title {
+  font-family: var(--eco-font);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.eco-page-shell-subtitle {
+  font-family: var(--eco-font);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text-tertiary);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.eco-page-shell-focal {
+  position: relative;
+}
+
+.eco-page-shell-support {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-5, 1.25rem);
+}
+
+.eco-page-shell-meta {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: auto;
+  padding-top: var(--eco-space-4, 1rem);
+}
+
+/* ── MetricValue ── */
+.eco-metric-value {
+  font-family: var(--eco-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.eco-metric-value--metric {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.eco-metric-value--display {
+  font-family: var(--font-sans);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.eco-metric-value--compact {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.eco-metric-value-unit {
+  font-family: var(--eco-font-mono);
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-left: 0.05em;
+}
+
+/* ── UplinkAgeChip ── */
+.eco-uplink-age-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-standard);
+  background: var(--surface-instrument);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.eco-uplink-age-chip--fresh {
+  color: var(--signal-fresh);
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.eco-uplink-age-chip--warn {
+  color: var(--text-secondary);
+  border-color: var(--border-emphasis);
+}
+
+.eco-uplink-age-chip--stale {
+  color: var(--signal-stale);
+  border-color: var(--border-soft);
+  background: var(--surface-sunken);
+}
+
+.eco-uplink-age-chip--none {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+/* ── UplinkPulse (signature) ── */
+.eco-uplink-pulse {
+  position: relative;
+  overflow: hidden;
+}
+
+.eco-uplink-pulse-trail {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--signal-fresh);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.eco-uplink-pulse-trail.is-active {
+  animation: eco-uplink-pulse-trail var(--duration-pulse, 800ms) var(--ease-out) forwards;
+}
+
+.eco-uplink-pulse-trail--critical {
+  background: var(--signal-critical);
+}
+
+.eco-uplink-pulse-tooltip {
+  position: absolute;
+  right: var(--eco-space-3, 0.75rem);
+  bottom: var(--eco-space-3, 0.75rem);
+  font-family: var(--eco-font-mono);
+  font-size: 0.625rem;
+  color: var(--text-tertiary);
+  background: var(--surface-instrument);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-input);
+  padding: 0.25rem 0.5rem;
+  pointer-events: none;
+  z-index: 3;
+  max-width: min(100%, 320px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-uplink-pulse--reduced-motion .eco-uplink-pulse-trail.is-active {
+  animation: none;
+  width: 100%;
+  opacity: 0;
+  transition: opacity var(--eco-duration-pulse, 800ms) var(--eco-ease-in);
+}
+
+.eco-uplink-pulse--reduced-motion.is-pulsing {
+  animation: eco-uplink-pulse-bg 400ms var(--eco-ease-in);
+}
+
+@keyframes eco-uplink-pulse-trail {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  15% {
+    width: 100%;
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes eco-uplink-pulse-bg {
+  0% {
+    background-color: var(--surface-card);
+  }
+  30% {
+    background-color: color-mix(in srgb, var(--signal-fresh) 6%, var(--surface-card));
+  }
+  100% {
+    background-color: var(--surface-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-uplink-pulse-trail.is-active {
+    animation: none;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .eco-uplink-pulse.is-pulsing {
+    animation: eco-uplink-pulse-bg 400ms ease;
+  }
+}
+
+/* ── InstrumentRegleta (Fase E) ── */
+.eco-instrument-regleta {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(0, 2fr);
+  gap: var(--eco-space-5, 1.25rem);
+  align-items: stretch;
+  margin-bottom: var(--eco-space-5, 1.25rem);
+}
+
+@media (max-width: 768px) {
+  .eco-instrument-regleta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eco-instrument-focal {
+  padding: var(--eco-space-5, 1.25rem) var(--eco-space-6, 1.5rem);
+  background: var(--surface-instrument);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-card, 8px);
+}
+
+.eco-instrument-focal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-2, 0.5rem);
+}
+
+.eco-instrument-focal-label {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.eco-instrument-delta {
+  font-family: var(--eco-font-mono);
+  font-size: 0.75rem;
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+.eco-instrument-delta.positive {
+  color: var(--signal-positive, #5a7a1a);
+}
+
+.eco-instrument-delta.negative {
+  color: var(--signal-negative, #c0392b);
+}
+
+.eco-instrument-secondary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  background: var(--border-standard);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-card, 8px);
+  overflow: hidden;
+}
+
+.eco-instrument-secondary-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-1, 0.25rem);
+  padding: var(--eco-space-4, 1rem) var(--eco-space-5, 1.25rem);
+  background: var(--surface-raised);
+}
+
+.eco-instrument-secondary-label {
+  font-family: var(--eco-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eco-instrument-skeleton {
+  height: 2.5rem;
+  width: 60%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--surface-instrument) 25%, var(--surface-raised) 50%, var(--surface-instrument) 75%);
+  background-size: 200% 100%;
+  animation: eco-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.eco-instrument-skeleton--sm {
+  height: 1.25rem;
+  width: 40%;
+}
+
+@keyframes eco-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.eco-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eco-space-3, 0.75rem);
+}
+
+.eco-view-meta-line {
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}

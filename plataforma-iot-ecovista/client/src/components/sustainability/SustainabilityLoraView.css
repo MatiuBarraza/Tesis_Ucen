@@ -1,0 +1,277 @@
+.sustainability-lora {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.sustainability-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.sustainability-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.sustainability-header p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.btn-export-executive {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  background: linear-gradient(135deg, #9db838, #7a9a2a);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sustainability-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.sustainability-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.sustainability-filters input[type='date'] {
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+}
+
+.btn-apply-range {
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ev-border, #c8d4e0);
+  background: var(--ev-surface, #f5f8fb);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.executive-capture {
+  background: transparent;
+  border-radius: 12px;
+  padding: 0.5rem 0;
+}
+
+.sustainability-panels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--eco-space-5, 1.25rem);
+  margin-bottom: var(--eco-space-6, 1.5rem);
+}
+
+.sus-target-panel {
+  padding: var(--eco-space-2, 0.5rem) 0;
+}
+
+.sustainability-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sus-kpi-card {
+  padding: 1rem 1.1rem;
+}
+
+.sus-kpi-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sus-kpi-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.sus-kpi-sub {
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  opacity: 0.85;
+  line-height: 1.35;
+}
+
+.sus-kpi-delta.positive {
+  color: #1e8449;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.sus-kpi-delta.negative {
+  color: #c0392b;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.sus-progress-bar {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  margin: 0.5rem 0 0.25rem;
+  overflow: hidden;
+}
+
+.sus-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9db838, #5c8ea0);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.sus-kpi-empty {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.sustainability-chart h2,
+.lora-section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+.sustainability-chart h2.chart-second-title {
+  margin-top: 1.25rem;
+}
+
+.chart-wrap {
+  min-height: 320px;
+  margin-bottom: 2rem;
+}
+
+.lora-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ev-border, #d8e2ec);
+}
+
+.lora-notice {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(200, 160, 60, 0.15);
+  font-size: 0.88rem;
+}
+
+.lora-empty {
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(93, 142, 160, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lora-table-wrap {
+  overflow-x: auto;
+}
+
+.lora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.lora-table th,
+.lora-table td {
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ev-border, #d8e2ec);
+}
+
+.lora-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.lora-pill.online {
+  background: rgba(30, 132, 73, 0.15);
+  color: #1e8449;
+}
+
+.lora-pill.offline {
+  background: rgba(192, 57, 43, 0.12);
+  color: #a93226;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.lora-recent ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.loading-inline,
+.error-inline {
+  grid-column: 1 / -1;
+  padding: 0.75rem;
+}
+
+.sustainability-lora.dark .sus-kpi-value {
+  color: #e8eef4;
+}
+
+.sustainability-lora.dark .sus-kpi-card {
+  background: rgba(35, 40, 48, 0.95);
+  border-color: #3d4654;
+}
+
+.sustainability-lora.dark .sus-kpi-delta.positive {
+  color: #58d68d;
+}
+
+.sustainability-lora.dark .sus-kpi-delta.negative {
+  color: #f1948a;
+}
+
+.sustainability-lora.dark .lora-table th,
+.sustainability-lora.dark .lora-table td {
+  border-color: #3d4654;
+}
+
+.sustainability-lora.dark .btn-apply-range {
+  background: #2a2f38;
+  color: #e8eef4;
+  border-color: #3d4654;
+}
+
+.sustainability-lora.dark .sustainability-filters input[type='date'] {
+  background: #2a2f38;
+  color: #e8eef4;
+  border-color: #3d4654;
+}
+
+.sustainability-lora.dark .lora-empty {
+  background: rgba(93, 142, 160, 0.12);
+  color: #dce6ee;
+}

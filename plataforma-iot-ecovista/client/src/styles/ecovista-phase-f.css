@@ -1,0 +1,326 @@
+/**
+ * EcoVista Fase F — Overrides estructurales sobre CSS legacy.
+ * Carga después de styles/legacy/* y hojas de componentes.
+ * v2.0: tokens en ecovista-theme.css; aquí solo sin-hover-lift / sin-glow.
+ */
+
+/* ── Sin hover-lift: solo borde ── */
+.section-card:hover,
+.consumption-card:hover,
+.profile-card:hover,
+.config-card:hover,
+.comparison-vs-card:hover,
+.grafana-panel:hover,
+.kpi-stat:hover,
+.bento-card:hover,
+.dashboard-content .profile-card:hover,
+.dashboard-content .settings-panel:hover,
+.eco-hover-lift:hover {
+  transform: none !important;
+  box-shadow: var(--eco-shadow-sm) !important;
+  border-color: var(--border-emphasis) !important;
+}
+
+.consumption-card:hover {
+  border-color: var(--border-emphasis) !important;
+}
+
+/* ── Botones: sólido verde, sin gradiente ni glow ── */
+.apply-filters,
+.filter-button.active,
+.date-preset-btn.active,
+.btn-export-executive,
+.panel-trend-tab-bar button.active,
+.time-range-btn.active,
+.btn-green,
+.btn-save-changes,
+.save-button,
+.eco-btn-primary,
+[class*='btn-apply'].active {
+  background: var(--verde-accion) !important;
+  background-image: none !important;
+  border-color: var(--verde-accion-hover) !important;
+  color: var(--blanco-gateway) !important;
+  box-shadow: none !important;
+}
+
+.apply-filters:hover,
+.filter-button.active:hover,
+.date-preset-btn.active:hover,
+.btn-export-executive:hover,
+.panel-trend-tab-bar button.active:hover,
+.time-range-btn.active:hover,
+.btn-green:hover,
+.btn-save-changes:hover,
+.save-button:hover,
+.eco-btn-primary:hover:not(:disabled) {
+  background: var(--verde-accion-hover) !important;
+  border-color: var(--verde-accion-osc) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-green::before,
+.btn-green::after,
+.btn-green:hover::before,
+.btn-green:hover::after {
+  display: none !important;
+}
+
+.filter-button:hover,
+.date-preset-btn:hover,
+.back-nav-btn:hover,
+.btn-apply-range:hover {
+  border-color: var(--border-emphasis) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+}
+
+.panel-trend-tab-bar button:hover:not(.active) {
+  background: var(--surface-instrument) !important;
+  border-color: var(--border-standard) !important;
+  color: var(--text-secondary) !important;
+}
+
+.time-range-btn:hover:not(.active) {
+  background: var(--surface-instrument) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ── Badges tricolor → chips mineral ── */
+.lora-pill,
+.iot-pill,
+.eco-online-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--eco-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-standard);
+  background: var(--surface-instrument);
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.lora-pill.online,
+.iot-pill.online,
+.iot-device-card.online {
+  border-color: color-mix(in srgb, var(--ambar-uplink) 35%, var(--border-standard));
+  color: var(--text-secondary);
+}
+
+.lora-pill.offline,
+.iot-pill.offline,
+.iot-device-card.offline {
+  border-color: var(--border-standard);
+  color: var(--text-muted);
+}
+
+.iot-live-dot,
+.iot-pill-dot,
+.iot-bridge-dot,
+.iot-uplink-dot {
+  background: var(--ambar-uplink) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+/* ── Realtime badge legacy (deprecado → oculto si queda en DOM) ── */
+.realtime-badge {
+  display: none !important;
+}
+
+/* ── Pulse glow animations ── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: none; }
+  50% { opacity: 1; box-shadow: none; }
+}
+
+[class*='pulse-glow'],
+.iot-live-dot,
+.sidebar-user-bg-overlay {
+  animation: none !important;
+}
+
+/* ── Consumo cards: superficie plana ── */
+.consumption-card.electricity,
+.consumption-card.water {
+  background: var(--surface-raised) !important;
+}
+
+.consumption-card.electricity:hover {
+  border-color: var(--border-strong) !important;
+  border-left-color: var(--resource-electric) !important;
+}
+
+.consumption-card.water:hover {
+  border-color: var(--border-strong) !important;
+  border-left-color: var(--resource-water) !important;
+}
+
+/* ── Tablas / filas hover ── */
+.readings-table tbody tr:hover td {
+  background: var(--surface-instrument) !important;
+}
+
+/* ── Insights / alertas sin verde neón ── */
+.insight-callout {
+  border: 1px solid var(--border-standard) !important;
+  border-left: 3px solid var(--cobre-vivo) !important;
+  background: var(--surface-instrument) !important;
+  box-shadow: none !important;
+}
+
+.goal-card.achieved {
+  border-color: var(--border-emphasis) !important;
+  background: var(--surface-raised) !important;
+}
+
+.config-quick-nav button.active {
+  background: var(--surface-instrument) !important;
+  color: var(--verde-accion) !important;
+  border-color: var(--verde-accion) !important;
+}
+
+.loading::after {
+  border-top-color: var(--verde-accion) !important;
+}
+
+/* ── Chatbot ── */
+.chatbot-toggle {
+  background: var(--verde-accion) !important;
+  box-shadow: var(--eco-shadow-md) !important;
+}
+
+.chatbot-header {
+  background: var(--gris-hormigon-osc) !important;
+  background-image: none !important;
+}
+
+.chatbot-send,
+.chatbot-toggle:hover {
+  background: var(--verde-accion-hover) !important;
+  box-shadow: none !important;
+}
+
+/* ── Skeleton shimmer sin teal ── */
+.eco-skeleton,
+.skeleton-shimmer,
+[class*='animate-pulse'].rounded-2xl {
+  background: linear-gradient(
+    90deg,
+    var(--surface-sunken) 0%,
+    var(--surface-instrument) 50%,
+    var(--surface-sunken) 100%
+  ) !important;
+}
+
+/* ── KPI legacy borders ── */
+.kpi-stat.iot { border-left-color: var(--acero-medidor) !important; }
+.kpi-stat.green { border-left-color: var(--verde-musgo) !important; }
+.kpi-stat:hover { border-color: var(--border-emphasis) !important; }
+
+/* ── Login (verde acción, sin gradient teal) ── */
+.login-submit,
+.login-form button[type='submit'] {
+  background: var(--verde-accion) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: var(--verde-accion-hover) !important;
+}
+
+.login-submit:hover,
+.login-form button[type='submit']:hover {
+  background: var(--verde-accion-hover) !important;
+  border-color: var(--verde-accion-osc) !important;
+}
+
+.login-brand-accent {
+  background: var(--verde-accion) !important;
+  background-image: none !important;
+}
+
+.login-form a,
+.login-link {
+  color: var(--acero-medidor) !important;
+}
+
+.login-form a:hover,
+.login-link:hover {
+  color: var(--cobre-vivo) !important;
+}
+
+/* ── Toasts / modales ── */
+.toast.success {
+  border-left-color: var(--verde-musgo) !important;
+  background: color-mix(in srgb, var(--verde-musgo) 12%, var(--surface-raised)) !important;
+  color: var(--text-primary) !important;
+}
+
+.toast.info {
+  border-left-color: var(--acero-medidor) !important;
+  background: color-mix(in srgb, var(--acero-medidor) 10%, var(--surface-raised)) !important;
+  color: var(--text-primary) !important;
+}
+
+.confirm-modal {
+  border-image: none !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+/* ── Feature view buttons ── */
+.eco-btn-primary {
+  background: var(--verde-accion) !important;
+  border: 1px solid var(--verde-accion-hover) !important;
+}
+
+.eco-btn-secondary {
+  border-color: var(--border-standard) !important;
+  color: var(--text-secondary) !important;
+}
+
+.eco-notif-page-item.unread {
+  background: color-mix(in srgb, var(--ambar-uplink) 6%, var(--surface-raised)) !important;
+}
+
+.eco-notif-severity.critical {
+  background: color-mix(in srgb, var(--rojo-falla) 12%, transparent) !important;
+  color: var(--rojo-falla) !important;
+}
+
+.eco-notif-severity.warning {
+  background: color-mix(in srgb, var(--ambar-uplink) 12%, transparent) !important;
+  color: var(--cobre-oxido) !important;
+}
+
+.eco-notif-severity.info {
+  background: color-mix(in srgb, var(--acero-medidor) 12%, transparent) !important;
+  color: var(--acero-medidor) !important;
+}
+
+/* ── Focus: brand verde (v2.0 system) ── */
+.dashboard-main input:focus,
+.dashboard-main select:focus,
+.dashboard-main textarea:focus {
+  border-color: var(--brand-500) !important;
+  box-shadow: var(--shadow-focus-brand) !important;
+  outline: none !important;
+}
+
+.alert-timeline-item:hover,
+.alert-timeline-item:focus-visible {
+  border-color: var(--border-emphasis) !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consumption-card:hover,
+  .section-card:hover,
+  .kpi-stat:hover,
+  .eco-hover-lift:hover {
+    transform: none !important;
+  }
+}

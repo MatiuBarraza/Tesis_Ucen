@@ -1,0 +1,116 @@
+.notification-center {
+  position: relative;
+}
+
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(380px, calc(100vw - 2rem));
+  max-height: 420px;
+  background: var(--eco-surface);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-lg);
+  box-shadow: var(--eco-shadow-lg);
+  overflow: hidden;
+  z-index: 200;
+  animation: ecoScaleIn 0.25s var(--eco-ease-out) both;
+}
+
+.notification-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--eco-space-4) var(--eco-space-5);
+  border-bottom: 1px solid var(--eco-border);
+  background: var(--eco-surface-muted);
+}
+
+.notification-panel-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--eco-text);
+}
+
+.notification-count {
+  font-size: 0.75rem;
+  color: var(--eco-text-muted);
+}
+
+.notification-panel-body {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: var(--eco-space-2);
+}
+
+.notification-group {
+  margin-bottom: var(--eco-space-3);
+}
+
+.notification-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--eco-text-muted);
+  padding: var(--eco-space-2) var(--eco-space-3);
+  margin: 0;
+}
+
+.notification-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  text-align: left;
+  padding: var(--eco-space-3) var(--eco-space-4);
+  margin-bottom: var(--eco-space-1);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-md);
+  background: var(--eco-surface);
+  cursor: pointer;
+  transition: background var(--eco-transition), border-color var(--eco-transition);
+}
+
+.notification-item:hover {
+  background: var(--eco-surface-muted);
+  border-color: rgba(157, 184, 56, 0.3);
+}
+
+.notification-item strong {
+  font-size: 0.85rem;
+  color: var(--eco-text);
+}
+
+.notification-item span {
+  font-size: 0.78rem;
+  color: var(--eco-text-muted);
+  line-height: 1.4;
+}
+
+.notification-item time {
+  font-size: 0.68rem;
+  color: var(--eco-text-muted);
+  opacity: 0.8;
+}
+
+.notification-item.severity-critical {
+  border-left: 3px solid var(--eco-danger);
+}
+
+.notification-item.severity-warning {
+  border-left: 3px solid var(--eco-warning);
+}
+
+.notification-item.severity-info {
+  border-left: 3px solid var(--eco-info);
+}
+
+.notification-loading {
+  padding: var(--eco-space-6);
+  text-align: center;
+  color: var(--eco-text-muted);
+  font-size: 0.85rem;
+}

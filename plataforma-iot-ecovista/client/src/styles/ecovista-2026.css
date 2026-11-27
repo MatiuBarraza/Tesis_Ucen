@@ -1,0 +1,197 @@
+/* EcoVista 2026 — Bento grid, glassmorphism, skeletons, gauges */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--eco-space-5);
+}
+
+.bento-card {
+  background: var(--eco-surface);
+  backdrop-filter: blur(var(--eco-glass-blur, 20px));
+  -webkit-backdrop-filter: blur(var(--eco-glass-blur, 20px));
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-lg);
+  box-shadow: var(--eco-shadow-sm);
+  transition: transform var(--eco-transition), box-shadow var(--eco-transition), border-color var(--eco-transition);
+}
+
+.bento-card:hover {
+  transform: none;
+  box-shadow: var(--eco-shadow-sm);
+  border-color: var(--border-emphasis);
+}
+
+html.dark-mode .bento-card {
+  background: var(--eco-surface-elevated);
+}
+
+html.dark-mode .bento-card:hover {
+  box-shadow: var(--eco-shadow-sm);
+}
+
+.bento-card.span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .bento-card.span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* Skeleton loaders */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--eco-surface-muted) 0%,
+    var(--surface-instrument) 50%,
+    var(--eco-surface-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--eco-radius-md);
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.view-skeleton {
+  padding: var(--eco-space-6);
+}
+
+.view-skeleton-header {
+  height: 2rem;
+  width: 40%;
+  margin-bottom: var(--eco-space-6);
+}
+
+.view-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--eco-space-4);
+}
+
+.view-skeleton-card {
+  height: 120px;
+}
+
+.view-skeleton-card.wide {
+  grid-column: span 2;
+  height: 80px;
+}
+
+.view-skeleton-chart {
+  grid-column: 1 / -1;
+  height: 240px;
+  margin-top: var(--eco-space-4);
+}
+
+/* Gauge chart */
+.gauge-chart {
+  text-align: center;
+  position: relative;
+}
+
+.gauge-chart-label {
+  margin-top: -2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.gauge-chart-label strong {
+  font-size: 1.5rem;
+  color: var(--eco-text);
+}
+
+.gauge-chart-label small {
+  color: var(--eco-text-muted);
+}
+
+/* Alert timeline */
+.alert-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-space-3);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.alert-timeline-item {
+  display: flex;
+  gap: var(--eco-space-3);
+  text-align: left;
+  width: 100%;
+  padding: var(--eco-space-3);
+  border: 1px solid var(--eco-border);
+  border-radius: var(--eco-radius-md);
+  background: var(--eco-surface);
+  cursor: pointer;
+  transition: border-color var(--eco-transition), box-shadow var(--eco-transition);
+}
+
+.alert-timeline-item:hover,
+.alert-timeline-item:focus-visible {
+  border-color: var(--border-emphasis);
+  box-shadow: none;
+  outline: none;
+}
+
+.alert-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--severity-color, var(--brand-500));
+  margin-top: 0.4rem;
+  flex-shrink: 0;
+}
+
+.alert-timeline-body time {
+  font-size: 0.75rem;
+  color: var(--eco-text-muted);
+}
+
+/* Theme transition — narrowed to body + dashboard shell (no global * to avoid hover noise) */
+body,
+.dashboard-container,
+.dashboard-sidebar,
+.app-topbar,
+.dashboard-main,
+.section-card,
+.bento-card,
+.kpi-stat,
+.eco-page-shell {
+  transition: background-color var(--duration-fast) var(--ease-in-out),
+              color var(--duration-fast) var(--ease-in-out),
+              border-color var(--duration-fast) var(--ease-in-out);
+}
+
+/* Realtime badge — deprecado (Fase F: usar UplinkAgeChip) */
+.realtime-badge {
+  display: none;
+}
+
+/* Focus rings — WCAG · brand-500 ring 3px (system.md v2.0) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-brand);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .dashboard-container,
+  .dashboard-sidebar,
+  .app-topbar,
+  .dashboard-main,
+  .section-card,
+  .bento-card,
+  .kpi-stat,
+  .eco-page-shell {
+    transition: none;
+  }
+}

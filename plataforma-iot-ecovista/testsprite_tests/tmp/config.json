@@ -1,0 +1,21 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "admin",
+  "loginPassword": "admin123",
+  "executionArgs": {
+    "projectName": "plataforma-iot-ecovista",
+    "projectPath": "c:\\Users\\mathy\\OneDrive\\Documentos\\GitHub\\Tesis_Ucen12\\Tesis_Ucen-VC3-SEG\\plataforma-iot-ecovista",
+    "testIds": [
+      "TC028"
+    ],
+    "additionalInstruction": "Login admin/admin123. TC028: Análisis predictivo page must show forecast charts for Electricity and Water (30 days history seeded). Verify LineChart with prediction data visible, not 'Datos insuficientes'.",
+    "serverMode": "production",
+    "envs": {
+      "API_KEY": "sk-user-OnKAbpUnlmblZMFIg9LiECW8aPq140FNu-trkNURMSa0TmL2vU1pP7_IBpYb8d0_Wi9fxoW7CLRJU1i24sXuQcJb4KjNXsKdovTxCUGB3BkrQqtIGF1LkPfxxOxN1oQMeFY"
+    }
+  },
+  "serverPort": 53386
+}

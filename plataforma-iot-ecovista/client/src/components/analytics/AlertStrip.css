@@ -1,0 +1,70 @@
+.alert-strip {
+  margin-bottom: 1.5rem;
+  /* Contenedor visual: ecovista-theme.css */
+}
+
+.alert-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.alert-strip-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.alert-strip-link {
+  background: none;
+  border: none;
+  color: #9db838;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.alert-meter-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.alert-meter-pill {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(157, 184, 56, 0.15);
+  color: #6b8a1f;
+}
+
+.alert-meter-pill.critical {
+  background: rgba(220, 53, 69, 0.12);
+  color: #c0392b;
+  animation: alertPulse 1.8s ease-in-out infinite;
+}
+
+.alert-recent-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.alert-strip-empty {
+  margin: 0;
+  color: #73716d;
+  font-size: 0.9rem;
+}
+
+@keyframes alertPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-meter-pill.critical {
+    animation: none;
+  }
+}

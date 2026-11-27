@@ -15,8 +15,16 @@ const apiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skip: (req) => {
-    // No aplicar rate limiting en health checks
-    return req.path === '/api/health';
+    const p = (req.path || req.originalUrl || '').toLowerCase();
+    // Health check
+    if (p.includes('/health')) return true;
+    // Integración ChirpStack (uplinks frecuentes, autenticación por API key)
+    if (p.includes('/integrations/chirpstack') || p.includes('/integrations/')) return true;
+    // Auth: tienen sus propios limitadores (path puede ser /auth/login o /api/auth/login)
+    if (p.includes('/auth/login') || p.includes('/auth/refresh') || p.includes('/auth/forgot-password') || p.includes('/auth/reset-password')) return true;
+    // Desarrollo: sesiones autenticadas del dashboard generan muchas peticiones legítimas
+    if (process.env.NODE_ENV !== 'production' && req.headers.authorization) return true;
+    return false;
   }
 });
 
@@ -47,11 +55,51 @@ const createLimiter = rateLimit({
   max: 10, // 10 creaciones por hora
   message: {
     error: 'Demasiadas creaciones. Intenta de nuevo más tarde.'
-  }
+  },
+  standardHeaders: true,
+  legacyHeaders: false
+});
+
+// Rate limiter para cambio de contraseña (muy restrictivo)
+const passwordChangeLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hora
+  max: 3, // Solo 3 intentos por hora
+  message: {
+    error: 'Demasiados intentos de cambio de contraseña. Intenta de nuevo en 1 hora.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true
+});
+
+// Rate limiter para recuperación de contraseña
+const passwordResetLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hora
+  max: 3, // Solo 3 intentos por hora por IP
+  message: {
+    error: 'Demasiados intentos de recuperación. Intenta de nuevo en 1 hora.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true
+});
+
+// Rate limiter para reset de contraseña (muy restrictivo)
+const passwordResetConfirmLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hora
+  max: 5, // 5 intentos por hora
+  message: {
+    error: 'Demasiados intentos de reset. Intenta de nuevo en 1 hora.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false
 });
 
 module.exports = {
   apiLimiter,
   loginLimiter,
-  createLimiter
+  createLimiter,
+  passwordChangeLimiter,
+  passwordResetLimiter,
+  passwordResetConfirmLimiter
 };

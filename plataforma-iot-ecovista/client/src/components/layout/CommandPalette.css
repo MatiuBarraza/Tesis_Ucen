@@ -1,0 +1,119 @@
+.command-palette-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ev-border, rgba(0, 0, 0, 0.1));
+  border-radius: 8px;
+  background: var(--ev-surface, #fff);
+  color: var(--ev-text-secondary, #64748b);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  margin-right: 0.5rem;
+}
+
+.command-palette-trigger:hover {
+  border-color: var(--ev-brand, #9db838);
+  box-shadow: 0 0 0 3px rgba(157, 184, 56, 0.12);
+}
+
+.command-palette-trigger-text {
+  min-width: 5rem;
+  text-align: left;
+}
+
+.command-palette-kbd {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--ev-border);
+  background: var(--ev-surface-muted, #f8fafc);
+}
+
+.command-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  animation: cmd-fade-in 0.15s ease;
+}
+
+.command-palette-dialog {
+  width: min(560px, 92vw);
+  background: var(--ev-surface, #fff);
+  border-radius: 12px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  border: 1px solid var(--ev-border);
+}
+
+.command-palette-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.command-palette-input-wrap [cmdk-input] {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--ev-text-primary);
+}
+
+[cmdk-list] {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+[cmdk-group-heading] {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ev-text-muted, #94a3b8);
+  padding: 0.5rem 0.75rem 0.25rem;
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ev-text-primary);
+}
+
+[cmdk-item][data-selected='true'] {
+  background: var(--ev-brand-muted, rgba(157, 184, 56, 0.12));
+  color: var(--ev-brand, #9db838);
+}
+
+[cmdk-empty] {
+  padding: 2rem;
+  text-align: center;
+  color: var(--ev-text-muted);
+}
+
+@keyframes cmd-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .command-palette-trigger-text,
+  .command-palette-kbd {
+    display: none;
+  }
+}

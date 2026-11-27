@@ -1,0 +1,413 @@
+/** Legacy: users-admin.css */
+
+.user-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.system-section {
+  padding: 2rem 0;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.system-card {
+  background: white;
+  border: 1px solid #e8ecef;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out backwards;
+}
+
+.system-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.system-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.system-card:hover {
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.users-search-input,
+.users-filter-select,
+.users-per-page-select {
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 2px solid #e8ecef;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.users-search-input {
+  min-width: 180px;
+}
+
+.users-filter-select,
+.users-per-page-select {
+  min-width: 140px;
+  cursor: pointer;
+}
+
+.users-search-input:focus,
+.users-filter-select:focus,
+.users-per-page-select:focus {
+  outline: none;
+  border-color: #9DB838;
+  box-shadow: 0 0 0 3px rgba(157, 184, 56, 0.12);
+}
+
+.users-page-btn.users-page-tab.active {
+  background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%);
+  border-color: #9DB838;
+  color: #fff;
+}
+
+.users-page-btn.users-page-tab.active:hover {
+  background: linear-gradient(135deg, #8ab030 0%, #6f8f1f 100%);
+  color: #fff;
+}
+
+.users-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-header,
+.users-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr 1.5fr 2fr 1.2fr 120px;
+  padding: 1rem 1.5rem;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 1000px;
+}
+
+.users-header {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5a6c7d;
+  border-bottom: 3px solid rgba(157, 184, 56, 0.3);
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(157, 184, 56, 0.12) 0%, rgba(42, 59, 133, 0.08) 100%);
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 8px rgba(157, 184, 56, 0.1);
+}
+
+.users-row {
+  border-bottom: 1px solid rgba(157, 184, 56, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  box-shadow: 0 2px 8px rgba(157, 184, 56, 0.08);
+  border: 1px solid rgba(157, 184, 56, 0.1);
+}
+
+.users-row:hover {
+  background: linear-gradient(135deg, rgba(157, 184, 56, 0.08) 0%, rgba(42, 59, 133, 0.05) 100%);
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(157, 184, 56, 0.15), 0 2px 8px rgba(42, 59, 133, 0.1);
+  border-color: rgba(157, 184, 56, 0.25);
+}
+
+.users-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.user-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+.users-row span:not(.user-name):not(.user-role-cell):not(.user-actions-cell) {
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.users-header span:last-child,
+.users-row span:last-child {
+  text-align: center;
+  justify-self: center;
+}
+
+.user-actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-action {
+  background: transparent;
+  border: 1.5px solid #e8ecef;
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  width: 36px;
+  height: 36px;
+}
+
+.user-actions-cell .btn-delete {
+  width: auto;
+  min-width: 36px;
+  padding: 0.5rem 0.65rem;
+  gap: 0.35rem;
+}
+
+.user-actions-cell .btn-delete .btn-action-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.modal-actions .modal-delete-user-btn {
+  margin-right: auto;
+  width: auto;
+  min-height: 36px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-action.btn-edit {
+  border-color: #9DB838;
+  color: #9DB838;
+  background: rgba(157, 184, 56, 0.1);
+}
+
+.btn-action.btn-edit:hover {
+  background: #9DB838;
+  color: white;
+  border-color: #9DB838;
+  box-shadow: 0 4px 12px rgba(157, 184, 56, 0.4);
+}
+
+.btn-action.btn-delete {
+  border-color: #dc3545;
+  color: #dc3545;
+  background: rgba(220, 53, 69, 0.1);
+}
+
+.btn-action.btn-delete:hover {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.role.administrador {
+  background: linear-gradient(135deg, #2f5ea8 0%, #1e3a7a 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(47, 94, 168, 0.3);
+}
+
+.role.residente {
+  background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(157, 184, 56, 0.3);
+}
+
+.role.viewer {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.user-role-cell {
+  display: flex;
+  align-items: center;
+}
+
+.role-select {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(157, 184, 56, 0.3);
+  outline: none;
+  min-width: 140px;
+}
+
+.role-select.administrador {
+  background: linear-gradient(135deg, #2f5ea8 0%, #1e3a7a 100%);
+  box-shadow: 0 2px 8px rgba(47, 94, 168, 0.3);
+}
+
+.role-select.residente {
+  background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%);
+  box-shadow: 0 2px 8px rgba(157, 184, 56, 0.3);
+}
+
+.role-select.viewer {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.role-select:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.role-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.role-select option {
+  background: white;
+  color: #2c3e50;
+  padding: 0.5rem;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+.role.administrador {
+  background-color: var(--blue);
+}
+
+.role.residente {
+  background-color: var(--green);
+}
+
+.user-actions-cell {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-green,
+.btn-action {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-green::before,
+.btn-action::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-green:hover::before,
+.btn-action:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-green:active,
+.btn-action:active {
+  transform: scale(0.95);
+  animation: bounce-in 0.3s ease;
+}
+
+.users-row,
+.recommendation-card,
+.saving-tip-card,
+.admin-recommendation-card {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.users-row:nth-child(1),
+.recommendation-card:nth-child(1),
+.saving-tip-card:nth-child(1),
+.admin-recommendation-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.users-row:nth-child(2),
+.recommendation-card:nth-child(2),
+.saving-tip-card:nth-child(2),
+.admin-recommendation-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.users-row:nth-child(3),
+.recommendation-card:nth-child(3),
+.saving-tip-card:nth-child(3),
+.admin-recommendation-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.users-row:nth-child(4),
+.recommendation-card:nth-child(4),
+.saving-tip-card:nth-child(4),
+.admin-recommendation-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.users-row:nth-child(5),
+.recommendation-card:nth-child(5),
+.saving-tip-card:nth-child(5),
+.admin-recommendation-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.role-select {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.role-select:hover {
+  transform: scale(1.05);
+}
+
+.role-select:focus {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.saving-tips-section,
+.system-section,
+.profile-section {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}

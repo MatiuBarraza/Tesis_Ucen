@@ -1,0 +1,399 @@
+/**
+ * Estilos móviles - Optimización para smartphones
+ * Mejora la visualización y UX en pantallas pequeñas
+ */
+
+/* ========== Breakpoints móviles ========== */
+/* 480px: móvil pequeño | 768px: móvil/tablet | 1024px: tablet */
+
+/* ========== 768px y menor ========== */
+@media (max-width: 768px) {
+  /* Contenedor principal - espaciado optimizado */
+  .dashboard-main {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* Consumo cards - una columna, padding ajustado */
+  .consumption-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .consumption-card {
+    padding: 1.25rem;
+  }
+
+  /* Valores de tarjetas - tamaño legible en móvil */
+  .card-value {
+    font-size: 2rem;
+  }
+
+  /* Section headers - apilar verticalmente */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.15rem;
+  }
+
+  /* Reports header - apilar */
+  .reports-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  /* Config quick nav - scroll horizontal */
+  .config-quick-nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+  }
+  .config-quick-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Tablas - scroll horizontal */
+  .projections-table-wrap,
+  .benchmark-table-wrap,
+  .table-container,
+  .readings-table-wrap,
+  .soporte-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  /* Modales - ancho completo con margen seguro */
+  .avatar-modal,
+  .confirm-modal {
+    max-width: calc(100vw - 2rem);
+    margin: 1rem;
+  }
+
+  .avatar-modal .avatar-uploader {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ========== 480px y menor (móvil pequeño) ========== */
+@media (max-width: 480px) {
+  /* Dashboard main - padding mínimo */
+  .dashboard-main {
+    padding: 0.625rem;
+    padding-top: max(0.75rem, calc(44px + 0.75rem + env(safe-area-inset-top)));
+    padding-bottom: max(1.25rem, calc(1.25rem + env(safe-area-inset-bottom)));
+  }
+
+  .dashboard-container.sidebar-collapsed .dashboard-main {
+    padding-top: max(3.5rem, calc(44px + 0.625rem + env(safe-area-inset-top)));
+  }
+
+  /* Botón menú hamburguesa - posición fija segura */
+  .sidebar-open-mobile {
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: max(0.5rem, env(safe-area-inset-left));
+  }
+
+  /* Títulos más compactos */
+  .dashboard-header h1 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .dashboard-header p {
+    font-size: 0.9rem;
+  }
+
+  .dashboard-header {
+    margin-bottom: 1.25rem;
+  }
+
+  /* Cards de consumo - más compactas */
+  .consumption-card {
+    padding: 1rem;
+  }
+
+  .card-value {
+    font-size: 1.75rem;
+  }
+
+  .card-header h3 {
+    font-size: 0.875rem;
+  }
+
+  /* Forms - inputs más grandes para touch */
+  .form-group input,
+  .form-input,
+  .form-group select,
+  .form-group textarea {
+    min-height: 48px;
+    font-size: 16px !important; /* Evita zoom en iOS */
+    padding: 0.75rem 1rem !important;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  /* Botones - área táctil mínima 44px */
+  .login-button,
+  button:not(.chatbot-fab):not(.chatbot-close):not(.sidebar-toggle),
+  .btn-action,
+  .btn-cancel,
+  .btn-danger {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1.25rem;
+  }
+
+  /* Toast - ancho completo arriba */
+  .toast-container {
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: max(0.5rem, env(safe-area-inset-left));
+    right: max(0.5rem, env(safe-area-inset-right));
+    max-width: none;
+  }
+
+  /* Confirm modal - casi fullscreen */
+  .confirm-overlay {
+    padding: 1rem;
+    align-items: flex-end;
+  }
+
+  .confirm-modal {
+    max-width: none;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    margin: 0;
+    padding: 1.5rem;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+  }
+
+  .confirm-actions button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Notification bubble - margen seguro */
+  .notification-bell-wrapper {
+    top: max(0.5rem, env(safe-area-inset-top));
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* ========== Chatbot en móvil ========== */
+@media (max-width: 768px) {
+  /* FAB - posición segura con safe-area */
+  .chatbot-fab {
+    bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+    right: max(1rem, env(safe-area-inset-right)) !important;
+    width: 56px !important;
+    height: 56px !important;
+    background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%) !important;
+  }
+
+  /* Panel casi fullscreen en móvil - estilo bottom sheet */
+  .chatbot-panel {
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 85vh !important;
+    max-height: 85vh !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+
+  .chatbot-header {
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, #9DB838 0%, #7f9f2f 100%) !important;
+  }
+
+  .chatbot-header h3 {
+    font-size: 1rem;
+  }
+
+  .chatbot-close {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.75rem;
+  }
+
+  .chatbot-quick {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .chatbot-quick button {
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+  }
+
+  .chatbot-input-row {
+    padding: 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .chatbot-input {
+    min-height: 48px !important;
+    font-size: 16px !important; /* Evita zoom en iOS */
+  }
+
+  .chatbot-send {
+    min-height: 48px !important;
+    min-width: 48px !important;
+  }
+}
+
+/* ========== Tabla de usuarios - scroll horizontal en móvil ========== */
+@media (max-width: 768px) {
+  .users-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .users-header,
+  .users-row {
+    min-width: 900px;
+  }
+
+  .users-header span,
+  .users-row > span {
+    font-size: 0.8rem;
+  }
+
+  .user-actions-cell {
+    gap: 0.35rem;
+  }
+
+  .btn-action {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /* Paginación y filtros de usuarios - apilar en móvil */
+  .users-pagination {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .users-pagination-controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .users-search-input,
+  .users-filter-select,
+  .users-per-page-select {
+    min-width: 100%;
+  }
+}
+
+/* ========== Grid de widgets / configuración ========== */
+@media (max-width: 768px) {
+  .general-settings-grid,
+  .account-settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .account-settings-card {
+    padding: 1rem;
+  }
+
+  .account-section {
+    padding: 1rem;
+  }
+
+  /* Card header con acciones - apilar en móvil */
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .card-actions input,
+  .card-actions select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .system-card .card-header .card-actions {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ========== Recomendaciones / Avisos / Recordatorios ========== */
+@media (max-width: 768px) {
+  .saving-tips-grid,
+  .recommendations-grid,
+  .announcements-list,
+  .reminders-list {
+    gap: 1rem;
+  }
+
+  .recommendation-card,
+  .announcement-card,
+  .reminder-card,
+  .admin-recommendation-card {
+    padding: 1rem;
+  }
+}
+
+/* ========== Gráficas - altura adaptable ========== */
+@media (max-width: 768px) {
+  .bar-chart,
+  .chart-container,
+  [class*="chart"] {
+    min-height: 220px;
+    max-height: 280px;
+  }
+}
+
+/* ========== Residentes - edificios ========== */
+@media (max-width: 480px) {
+  .residentes-edificio-card {
+    padding: 1rem;
+  }
+
+  .residentes-floor-label {
+    font-size: 0.75rem;
+  }
+
+  .residentes-depto-cell {
+    min-width: 48px;
+    min-height: 44px;
+    font-size: 0.75rem;
+  }
+}
